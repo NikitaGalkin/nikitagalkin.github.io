@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { contact } from '../site.js';
+---
+<div class="contact-links">
+  <a href={`mailto:${contact.email}`}><Icon name="mail" /> Email</a>
+  <a href={contact.telegram}><Icon name="telegram" /> Telegram</a>
+  <a href={contact.github}><Icon name="github" /> GitHub</a>
+</div>

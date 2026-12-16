@@ -1,0 +1,67 @@
+---
+import { copy } from '../content.js';
+import { sitePath } from '../site.js';
+import { defaultPalette, palettes } from '../themes.js';
+import Icon from './Icon.astro';
+import LocalizedText from './LocalizedText.astro';
+
+const { locale } = Astro.props;
+const label = copy[locale].colorTheme;
+---
+<details class="theme-picker" data-popover>
+  <summary class="theme-toggle" aria-label={label} title={label}>
+    <Icon name="palette" />
+  </summary>
+  <ul class="popover theme-options" role="list">
+    {palettes.map(({ id, name }) => (
+      <li>
+        <button
+          type="button"
+          class="theme-option"
+          data-theme-option={id}
+          data-favicon={sitePath(id === defaultPalette ? 'icon.png' : `icons/${id}.png`)}
+          aria-pressed={id === defaultPalette ? 'true' : 'false'}
+        >
+          <span class="theme-swatch" data-palette={id} aria-hidden="true"></span>
+          <LocalizedText {locale} ru={name.ru} en={name.en} />
+          <span class="theme-current" aria-hidden="true">✓</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</details>
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>('.theme-picker');
+  const root = document.documentElement;
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+
+  function showSelectedTheme() {
+    const color = getComputedStyle(root).getPropertyValue('--background').trim();
+    if (themeColor && color) themeColor.content = color;
+    for (const button of picker?.querySelectorAll<HTMLButtonElement>('[data-theme-option]') ?? []) {
+      const selected = button.dataset.themeOption === root.dataset.palette;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected && favicon && button.dataset.favicon) favicon.href = button.dataset.favicon;
+    }
+  }
+
+  showSelectedTheme();
+  picker?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const option = target.closest<HTMLButtonElement>('[data-theme-option]');
+    const palette = option?.dataset.themeOption;
+    if (!palette) return;
+
+    root.dataset.palette = palette;
+    showSelectedTheme();
+    try {
+      localStorage.setItem('portfolio-theme', palette);
+    } catch {
+      // The selected palette still works on this page without storage.
+    }
+    picker.open = false;
+    picker.querySelector('summary')?.focus();
+  });
+</script>

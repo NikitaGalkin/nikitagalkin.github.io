@@ -1,0 +1,77 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { copy, projects } from '../content.js';
+import { languagePath } from '../site.js';
+
+const { locale, home, path } = Astro.props;
+const initialSection = path.startsWith('projects/') ? 'projects' : 'overview';
+const items = [
+  ['overview', 'navIntro'],
+  ['projects', 'navWork'],
+  ['skills', 'navSkills'],
+  ['education', 'navEducation'],
+  ['interests', 'navInterests'],
+  ['contact', 'navContact'],
+];
+---
+<nav class="timeline-nav" aria-label={copy[locale].navigation}>
+  <ul role="list">
+    {items.map(([id, label]) => (
+      <li>
+        <a href={`${home}#${id}`} data-section={id} aria-current={id === initialSection ? 'location' : undefined}>
+          <LocalizedText locale={locale} ru={copy.ru[label]} en={copy.en[label]} />
+        </a>
+        {id === 'projects' && (
+          <ul class="timeline-projects" role="list">
+            {projects.map((project) => {
+              const projectPath = `projects/${project.slug}/`;
+              return (
+                <li><a href={languagePath(locale, projectPath)} aria-current={path === projectPath ? 'page' : undefined}>
+                  <LocalizedText {locale} ru={project.ru.title} en={project.en.title} />
+                </a></li>
+              );
+            })}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+<script>
+  const sections = Array.from(document.querySelectorAll('main > section[id], footer#contact'));
+  const links = document.querySelectorAll('.timeline-nav a[data-section]');
+
+  function updateActiveSection() {
+    let active = sections[0].id;
+    const readingLine = window.innerHeight * 0.32;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top > readingLine) break;
+      active = section.id;
+    }
+
+    const bottom = document.documentElement.scrollHeight - window.innerHeight;
+    if (bottom > 0 && window.scrollY >= bottom - 2) {
+      // The final sections can share a scroll position when an anchor is near the footer.
+      const requested = sections.find((section) => `#${section.id}` === window.location.hash);
+      const requestedTop = requested?.getBoundingClientRect().top ?? -1;
+      active = requested && requestedTop >= 0 && requestedTop < window.innerHeight
+        ? requested.id
+        : sections[sections.length - 1].id;
+    }
+
+    for (const link of links) {
+      if (link.getAttribute('data-section') === active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  if (sections.length) {
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('hashchange', updateActiveSection);
+    updateActiveSection();
+  }
+</script>

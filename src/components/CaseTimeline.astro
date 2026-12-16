@@ -1,0 +1,43 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { copy } from '../content.js';
+import { getTimelinePositions } from '../timeline.js';
+
+const { milestones, locale } = Astro.props;
+// Year-only labels use the middle of the displayed year as their approximate date.
+const timestamps = milestones.map(({ at, date, current }) =>
+  current ? undefined : at ? Date.parse(at) : Date.UTC(Number(date), 6, 1));
+const positions = getTimelinePositions(timestamps);
+const gapIndex = milestones.findIndex((milestone) => milestone.gapAfter);
+---
+<ol class="case-timeline" role="list" aria-label={copy[locale].caseTimeline} style={`--timeline-solid-end:${positions[gapIndex] ?? 100}%`}>
+  {milestones.map(({ date, label, current, gapAfter, planned }, index) => (
+    <li class:list={[{ 'case-timeline-current': current, 'case-timeline-planned': planned }]} data-timeline-time={timestamps[index] ?? 'present'} data-timeline-gap={gapAfter ? '' : undefined} style={`--timeline-position:${positions[index]}%`}>
+      <span class="case-timeline-dot" aria-hidden="true"></span>
+      <div class="case-timeline-text">
+        <span class="case-timeline-date">
+          {current ? <LocalizedText {locale} ru={copy.ru.casePresent} en={copy.en.casePresent} /> :
+            typeof date === 'string' ? date : <LocalizedText {locale} ru={date.ru} en={date.en} />}
+        </span>
+        {label && <span class="case-timeline-label"><LocalizedText {locale} ru={label.ru} en={label.en} /></span>}
+      </div>
+    </li>
+  ))}
+</ol>
+<script>
+  import { getTimelinePositions } from '../timeline.js';
+
+  for (const timeline of document.querySelectorAll<HTMLOListElement>('.case-timeline')) {
+    const milestones = Array.from(timeline.querySelectorAll<HTMLLIElement>('[data-timeline-time]'));
+    const timestamps = milestones.map((milestone) => {
+      const time = milestone.dataset.timelineTime;
+      return time === 'present' ? undefined : Number(time);
+    });
+    const positions = getTimelinePositions(timestamps);
+    const gapIndex = milestones.findIndex((milestone) => milestone.hasAttribute('data-timeline-gap'));
+    timeline.style.setProperty('--timeline-solid-end', `${positions[gapIndex] ?? 100}%`);
+    milestones.forEach((milestone, index) => {
+      milestone.style.setProperty('--timeline-position', `${positions[index]}%`);
+    });
+  }
+</script>

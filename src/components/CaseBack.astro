@@ -1,0 +1,10 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { copy } from '../content.js';
+
+const { locale, home, compact = false } = Astro.props;
+---
+<a class:list={['case-back', { 'case-back-compact': compact }]} href={`${home}#projects`} aria-label={copy[locale].allCases}>
+  <span class="case-back-arrow" aria-hidden="true">←</span>
+  {!compact && <LocalizedText {locale} ru={copy.ru.allCases} en={copy.en.allCases} />}
+</a>

@@ -1,6 +1,13 @@
 ---
 import { copy } from '../content.js';
-import { contact, languagePath, sitePath } from '../site.js';
+import { languagePath, sitePath } from '../site.js';
+import { defaultPalette, palettes } from '../themes.js';
+import CaseBack from './CaseBack.astro';
+import ContactLinks from './ContactLinks.astro';
+import Icon from './Icon.astro';
+import LocalizedText from './LocalizedText.astro';
+import TimelineNav from './TimelineNav.astro';
+import ThemePicker from './ThemePicker.astro';
 import '../styles.css';
 
 const { locale = 'ru', path = '', title, description, noindex = false } = Astro.props;
@@ -10,17 +17,31 @@ const home = languagePath(locale);
 const alternate = languagePath(otherLocale, path);
 const pageUrl = languagePath(locale, path);
 const pageTitle = title ? `${title} / ${t.name}` : `${t.name} / ${t.role}`;
+const isHome = !path && !noindex;
+const isCase = path.startsWith('projects/');
+const paletteIds = palettes.map(({ id }) => id);
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-palette={defaultPalette}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.intro} />
-    <meta name="theme-color" content="#111210" />
+    <meta name="theme-color" content="#151b22" />
+    <script is:inline define:vars={{ paletteIds }}>
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        const palette = saved === 'light' ? 'sand' : saved;
+        if (paletteIds.includes(palette)) {
+          document.documentElement.dataset.palette = palette;
+        }
+      } catch {
+        // The default theme also works when storage is disabled.
+      }
+    </script>
     {noindex && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
-    <link rel="icon" type="image/png" href={sitePath('icon.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={sitePath('icon.png')} />
     {Astro.site && !noindex && <>
       <link rel="canonical" href={new URL(pageUrl, Astro.site)} />
       <link rel="alternate" hreflang={locale} href={new URL(pageUrl, Astro.site)} />
@@ -29,28 +50,82 @@ const pageTitle = title ? `${title} / ${t.name}` : `${t.name} / ${t.role}`;
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
-    <header class="site-header">
-      <div class="shell header-layout">
-        <a class="brand" href={home} aria-label={t.name}>
-          <span class="brand-mark" aria-hidden="true">NG</span>
-          <span class="brand-name">{t.name}</span>
-        </a>
-        <nav class="site-nav" aria-label={locale === 'ru' ? 'Навигация' : 'Navigation'}>
-          <a href={`${home}#projects`}>{t.navWork}</a>
-          <a href={`${home}#about`}>{t.navAbout}</a>
-          <a href={`${home}#contact`}>{t.navContact}</a>
-        </nav>
-        <a class="language" href={alternate} lang={otherLocale} hreflang={otherLocale} aria-label={t.alternate}>
-          {otherLocale.toUpperCase()} <span aria-hidden="true">↗</span>
-        </a>
+    <div class="shell site-frame">
+      <aside class="site-sidebar">
+        <div class="sidebar-inner">
+          {isCase && <CaseBack {locale} {home} />}
+          <TimelineNav {locale} {home} {path} />
+        </div>
+      </aside>
+      <div class="site-body">
+        <header class="site-header">
+          <div class="mobile-navigation">
+            {isCase && <CaseBack {locale} {home} compact />}
+            <details class="section-picker" data-popover>
+              <summary><LocalizedText locale={locale} ru={copy.ru.navigation} en={copy.en.navigation} /></summary>
+              <div class="popover"><TimelineNav {locale} {home} {path} /></div>
+            </details>
+          </div>
+          <div class="display-controls">
+            <ThemePicker {locale} />
+            <details class="locale-picker" data-popover>
+              <summary aria-label={`${t.siteLanguage} · ${locale.toUpperCase()}`}>{locale.toUpperCase()}</summary>
+              <ul class="popover" role="list">
+                <li><a href={languagePath('ru', path)} lang="ru" hreflang="ru" aria-current={locale === 'ru' ? 'page' : undefined}>Русский</a></li>
+                <li><a href={languagePath('en', path)} lang="en" hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>English</a></li>
+              </ul>
+            </details>
+          </div>
+        </header>
+        <main id="main"><slot /></main>
+        <footer class="site-footer" id={isHome ? 'contact' : undefined} aria-labelledby={isHome ? 'contact-title' : undefined}>
+          <div class="footer-layout">
+            {isHome && <div class="footer-intro">
+              <h2 id="contact-title"><LocalizedText locale={locale} ru={copy.ru.contactTitle} en={copy.en.contactTitle} /></h2>
+              <p><LocalizedText locale={locale} ru={copy.ru.contactText} en={copy.en.contactText} /></p>
+            </div>}
+            <div class="footer-actions">
+              <ContactLinks />
+            </div>
+          </div>
+        </footer>
       </div>
-    </header>
-    <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <div class="shell footer-layout">
-        <span>{t.name}</span>
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      </div>
-    </footer>
+    </div>
+    <a class="back-to-top" href="#top" aria-label={t.backToTop} title={t.backToTop} hidden>
+      <Icon name="up" />
+    </a>
+    <script>
+      const backToTop = document.querySelector<HTMLAnchorElement>('.back-to-top');
+      const footer = document.querySelector('.site-footer');
+
+      function updateBackToTop() {
+        if (!backToTop || !footer) return;
+        const revealAt = Math.min(260, window.innerHeight * 0.35);
+        backToTop.hidden = window.scrollY < revealAt;
+        if (!backToTop.hidden) {
+          const footerGap = Math.max(0, window.innerHeight - footer.getBoundingClientRect().bottom);
+          backToTop.style.setProperty('--footer-gap', `${footerGap}px`);
+        }
+      }
+
+      window.addEventListener('scroll', updateBackToTop, { passive: true });
+      window.addEventListener('resize', updateBackToTop);
+      updateBackToTop();
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        for (const menu of document.querySelectorAll<HTMLDetailsElement>('details[data-popover][open]')) {
+          if (!menu.contains(target) || target.closest('a')) menu.open = false;
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        const menu = document.querySelector<HTMLDetailsElement>('details[data-popover][open]');
+        if (!menu) return;
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      });
+    </script>
   </body>
 </html>

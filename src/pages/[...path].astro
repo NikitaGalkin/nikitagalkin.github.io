@@ -1,6 +1,10 @@
 ---
 import CaseNotes from '../components/CaseNotes.jsx';
+import CaseTimeline from '../components/CaseTimeline.astro';
+import Icon from '../components/Icon.astro';
 import Layout from '../components/Layout.astro';
+import LocalizedText from '../components/LocalizedText.astro';
+import ProjectTags from '../components/ProjectTags.astro';
 import { copy, projects } from '../content.js';
 import { languagePath } from '../site.js';
 
@@ -12,39 +16,41 @@ export function getStaticPaths() {
 }
 
 const { project, locale, next } = Astro.props;
-const t = copy[locale];
 const item = project[locale];
 const path = `projects/${project.slug}/`;
 ---
 <Layout locale={locale} path={path} title={item.title} description={item.summary}>
-  <article class="shell case-page">
-    <a class="back-link" href={`${languagePath(locale)}#projects`}><span aria-hidden="true">←</span> {t.allCases}</a>
+  <article class="case-page">
     <header class:list={['case-header', project.theme]}>
-      <p class="eyebrow project-type">{item.type}</p>
-      <h1>{item.title}</h1>
-      <p class="case-summary">{item.summary}</p>
-      <div class="case-meta"><span>{item.role}</span><span>{item.period}</span></div>
-      <ul class="tags" role="list">
-        {project.tags.map((tag) => <li>{tag}</li>)}
-      </ul>
+      <p class="eyebrow project-type"><LocalizedText {locale} ru={project.ru.type} en={project.en.type} /></p>
+      <h1><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h1>
+      {item.affiliation && <p class="case-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
+      <p class="case-summary"><LocalizedText {locale} ru={project.ru.summary} en={project.en.summary} /></p>
+      <CaseTimeline {locale} milestones={project.timeline} />
+      <div class="case-stack">
+        {!project.tagGroups && <p class="case-stack-title"><LocalizedText {locale} ru={copy.ru.caseStack} en={copy.en.caseStack} /></p>}
+        <ProjectTags {project} {locale} />
+      </div>
     </header>
     <div class="case-body">
-      {item.sections.map(([title, detail]) => (
+      {item.sections.map((_, index) => (
         <section>
-          <h2>{title}</h2>
-          <p>{detail}</p>
+          <h2><span class="case-heading-icon"><Icon name={project.sectionIcons[index]} /></span><LocalizedText {locale} ru={project.ru.sections[index][0]} en={project.en.sections[index][0]} /></h2>
+          <p><LocalizedText {locale} ru={project.ru.sections[index][1]} en={project.en.sections[index][1]} /></p>
         </section>
       ))}
       {item.cases && (
         <section class="case-interactive">
-          <h2>{item.casesTitle}</h2>
-          <CaseNotes client:visible notes={item.cases} locale={locale} />
-          <p class="case-source">{item.casesNote}</p>
+          <h2 id="coordination-cases"><span class="case-heading-icon"><Icon name="production" /></span><LocalizedText {locale} ru={project.ru.casesTitle} en={project.en.casesTitle} /></h2>
+          <CaseNotes client:visible notes={{ ru: project.ru.cases, en: project.en.cases }} {locale} headingId="coordination-cases" />
+          <p class="case-source"><LocalizedText {locale} ru={project.ru.casesNote} en={project.en.casesNote} /></p>
         </section>
       )}
     </div>
     <a class="next-case" href={languagePath(locale, `projects/${next.slug}/`)}>
-      <span>{t.nextCase}<strong>{next[locale].title}</strong></span>
+      <span><LocalizedText {locale} ru={copy.ru.nextCase} en={copy.en.nextCase} />
+        <strong><LocalizedText {locale} ru={next.ru.title} en={next.en.title} /></strong>
+      </span>
       <span aria-hidden="true">↗</span>
     </a>
   </article>

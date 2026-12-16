@@ -28,7 +28,7 @@ const [givenName, ...familyName] = t.name.split(' ');
       <div class="hero-links"><ContactLinks /></div>
     </div>
     <figure class="hero-portrait">
-      <img src={sitePath('portrait.webp')} alt={t.name} width="1120" height="840" fetchpriority="high" />
+      <img src={sitePath('portrait.webp')} alt={t.name} width="1200" height="1370" fetchpriority="high" />
     </figure>
   </section>
 
@@ -112,4 +112,13 @@ const [givenName, ...familyName] = t.name.split(' ');
     </div>
   </section>
 
+  <section id="interests" class="section" aria-labelledby="interests-title">
+    <div class="section-heading">
+      <h2 id="interests-title"><LocalizedText {...text('interestsTitle')} /></h2>
+    </div>
+    <div class="interests-panel">
+      <p><LocalizedText {...text('interestsText')} /></p>
+      <p><LocalizedText {...text('interestsDetails')} /></p>
+    </div>
+  </section>
 </Layout>

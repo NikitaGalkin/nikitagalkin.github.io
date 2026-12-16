@@ -1,11 +1,13 @@
 ---
 import { copy } from '../content.js';
 import { languagePath, sitePath } from '../site.js';
+import { defaultPalette, palettes } from '../themes.js';
 import CaseBack from './CaseBack.astro';
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import LocalizedText from './LocalizedText.astro';
 import TimelineNav from './TimelineNav.astro';
+import ThemePicker from './ThemePicker.astro';
 import '../styles.css';
 
 const { locale = 'ru', path = '', title, description, noindex = false } = Astro.props;
@@ -17,19 +19,21 @@ const pageUrl = languagePath(locale, path);
 const pageTitle = title ? `${title} / ${t.name}` : `${t.name} / ${t.role}`;
 const isHome = !path && !noindex;
 const isCase = path.startsWith('projects/');
+const paletteIds = palettes.map(({ id }) => id);
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-palette={defaultPalette}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t.intro} />
-    <meta name="theme-color" content="#111210" />
-    <script is:inline>
+    <meta name="theme-color" content="#151b22" />
+    <script is:inline define:vars={{ paletteIds }}>
       try {
-        if (localStorage.getItem('portfolio-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
-          document.querySelector('meta[name="theme-color"]').content = '#f5f6ef';
+        const saved = localStorage.getItem('portfolio-theme');
+        const palette = saved === 'light' ? 'sand' : saved;
+        if (paletteIds.includes(palette)) {
+          document.documentElement.dataset.palette = palette;
         }
       } catch {
         // The default theme also works when storage is disabled.
@@ -37,7 +41,7 @@ const isCase = path.startsWith('projects/');
     </script>
     {noindex && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
-    <link rel="icon" type="image/png" href={sitePath('icon.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={sitePath('icon.png')} />
     {Astro.site && !noindex && <>
       <link rel="canonical" href={new URL(pageUrl, Astro.site)} />
       <link rel="alternate" hreflang={locale} href={new URL(pageUrl, Astro.site)} />
@@ -63,9 +67,7 @@ const isCase = path.startsWith('projects/');
             </details>
           </div>
           <div class="display-controls">
-            <button type="button" class="theme-toggle" aria-label={t.switchToLight} title={t.switchToLight} data-switch-to-light={t.switchToLight} data-switch-to-dark={t.switchToDark}>
-              <Icon name="sun" /><Icon name="contrast" />
-            </button>
+            <ThemePicker {locale} />
             <details class="locale-picker" data-popover>
               <summary aria-label={`${t.siteLanguage} · ${locale.toUpperCase()}`}>{locale.toUpperCase()}</summary>
               <ul class="popover" role="list">
@@ -93,7 +95,6 @@ const isCase = path.startsWith('projects/');
       <Icon name="up" />
     </a>
     <script>
-      const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
       const backToTop = document.querySelector<HTMLAnchorElement>('.back-to-top');
       const footer = document.querySelector('.site-footer');
 
@@ -110,30 +111,6 @@ const isCase = path.startsWith('projects/');
       window.addEventListener('scroll', updateBackToTop, { passive: true });
       window.addEventListener('resize', updateBackToTop);
       updateBackToTop();
-
-      function selectTheme(theme: 'dark' | 'light') {
-        document.documentElement.dataset.theme = theme;
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        themeColor?.setAttribute('content', theme === 'light' ? '#f5f6ef' : '#111210');
-        if (themeToggle) {
-          const label = theme === 'light' ? themeToggle.dataset.switchToDark : themeToggle.dataset.switchToLight;
-          if (label) {
-            themeToggle.setAttribute('aria-label', label);
-            themeToggle.title = label;
-          }
-        }
-      }
-
-      selectTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-      themeToggle?.addEventListener('click', () => {
-        const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-        selectTheme(theme);
-        try {
-          localStorage.setItem('portfolio-theme', theme);
-        } catch {
-          // The theme can still be selected for the current page.
-        }
-      });
 
       document.addEventListener('click', (event) => {
         const target = event.target;

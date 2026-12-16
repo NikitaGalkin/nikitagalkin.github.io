@@ -1,0 +1,74 @@
+---
+import Layout from './Layout.astro';
+import { copy, projects } from '../content.js';
+import { contact, languagePath, sitePath } from '../site.js';
+
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+<Layout locale={locale}>
+  <section class="hero shell" aria-labelledby="name">
+    <div class="hero-background" aria-hidden="true">
+      <img src={sitePath('orbital-terrain.webp')} alt="" width="1400" height="933" fetchpriority="high" />
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow location"><span aria-hidden="true"></span>{t.location}</p>
+      <h1 id="name">{t.name}</h1>
+      <p class="hero-role">{t.role}<br /><span>{t.specialty}</span></p>
+      <p class="hero-intro">{t.intro}</p>
+      <div class="actions">
+        <a class="button button-primary" href="#projects">{t.navWork}<span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="#contact">{t.navContact}<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="shell section" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <h2 id="projects-title">{t.projects}</h2>
+    </div>
+    <div class="project-grid">
+      {projects.map((project) => {
+        const item = project[locale];
+        return (
+          <article class:list={['project-card', project.theme]}>
+            <p class="eyebrow project-type">{item.type}</p>
+            <h3>{item.title}</h3>
+            <p class="project-summary">{item.summary}</p>
+            <ul class="tags" role="list">
+              {project.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            <a class="card-link" href={languagePath(locale, `projects/${project.slug}/`)} aria-label={`${t.openCase} — ${item.title}`}>
+              {t.openCase}<span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="about" class="shell section about" aria-labelledby="about-title">
+    <h2 id="about-title">{t.about}</h2>
+    <div>
+      <p>{t.aboutText}</p>
+      <ul class="facts" role="list">
+        <li>{t.education}</li>
+        <li>{t.language}</li>
+        <li>{t.mobility}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="shell section">
+    <div class="contact-panel">
+      <div>
+        <h2>{t.contactTitle}</h2>
+        <p>{t.contactText}</p>
+      </div>
+      <div class="actions">
+        <a class="button button-primary" href={`mailto:${contact.email}`}>Email <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href={contact.telegram}>Telegram <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>

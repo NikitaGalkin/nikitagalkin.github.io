@@ -1,0 +1,51 @@
+---
+import CaseNotes from '../components/CaseNotes.jsx';
+import Layout from '../components/Layout.astro';
+import { copy, projects } from '../content.js';
+import { languagePath } from '../site.js';
+
+export function getStaticPaths() {
+  return ['ru', 'en'].flatMap((locale) => projects.map((project, index) => ({
+    params: { path: `${locale === 'en' ? 'en/' : ''}projects/${project.slug}` },
+    props: { project, locale, next: projects[index + 1] ?? projects[0] },
+  })));
+}
+
+const { project, locale, next } = Astro.props;
+const t = copy[locale];
+const item = project[locale];
+const path = `projects/${project.slug}/`;
+---
+<Layout locale={locale} path={path} title={item.title} description={item.summary}>
+  <article class="shell case-page">
+    <a class="back-link" href={`${languagePath(locale)}#projects`}><span aria-hidden="true">←</span> {t.allCases}</a>
+    <header class:list={['case-header', project.theme]}>
+      <p class="eyebrow project-type">{item.type}</p>
+      <h1>{item.title}</h1>
+      <p class="case-summary">{item.summary}</p>
+      <div class="case-meta"><span>{item.role}</span><span>{item.period}</span></div>
+      <ul class="tags" role="list">
+        {project.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </header>
+    <div class="case-body">
+      {item.sections.map(([title, detail]) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{detail}</p>
+        </section>
+      ))}
+      {item.cases && (
+        <section class="case-interactive">
+          <h2>{item.casesTitle}</h2>
+          <CaseNotes client:visible notes={item.cases} locale={locale} />
+          <p class="case-source">{item.casesNote}</p>
+        </section>
+      )}
+    </div>
+    <a class="next-case" href={languagePath(locale, `projects/${next.slug}/`)}>
+      <span>{t.nextCase}<strong>{next[locale].title}</strong></span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </article>
+</Layout>

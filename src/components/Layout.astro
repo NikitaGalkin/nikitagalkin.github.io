@@ -1,0 +1,56 @@
+---
+import { copy } from '../content.js';
+import { contact, languagePath, sitePath } from '../site.js';
+import '../styles.css';
+
+const { locale = 'ru', path = '', title, description, noindex = false } = Astro.props;
+const t = copy[locale];
+const otherLocale = locale === 'ru' ? 'en' : 'ru';
+const home = languagePath(locale);
+const alternate = languagePath(otherLocale, path);
+const pageUrl = languagePath(locale, path);
+const pageTitle = title ? `${title} / ${t.name}` : `${t.name} / ${t.role}`;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? t.intro} />
+    <meta name="theme-color" content="#111210" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/png" href={sitePath('icon.png')} />
+    {Astro.site && !noindex && <>
+      <link rel="canonical" href={new URL(pageUrl, Astro.site)} />
+      <link rel="alternate" hreflang={locale} href={new URL(pageUrl, Astro.site)} />
+      <link rel="alternate" hreflang={otherLocale} href={new URL(alternate, Astro.site)} />
+    </>}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="shell header-layout">
+        <a class="brand" href={home} aria-label={t.name}>
+          <span class="brand-mark" aria-hidden="true">NG</span>
+          <span class="brand-name">{t.name}</span>
+        </a>
+        <nav class="site-nav" aria-label={locale === 'ru' ? 'Навигация' : 'Navigation'}>
+          <a href={`${home}#projects`}>{t.navWork}</a>
+          <a href={`${home}#about`}>{t.navAbout}</a>
+          <a href={`${home}#contact`}>{t.navContact}</a>
+        </nav>
+        <a class="language" href={alternate} lang={otherLocale} hreflang={otherLocale} aria-label={t.alternate}>
+          {otherLocale.toUpperCase()} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-layout">
+        <span>{t.name}</span>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    </footer>
+  </body>
+</html>

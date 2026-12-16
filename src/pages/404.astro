@@ -1,0 +1,13 @@
+---
+import Layout from '../components/Layout.astro';
+import { copy } from '../content.js';
+import { sitePath } from '../site.js';
+
+const t = copy.ru;
+---
+<Layout title={t.notFound} noindex>
+  <section class="shell section missing">
+    <h1>{t.notFound}</h1>
+    <a class="button button-primary" href={sitePath()}>{t.home}</a>
+  </section>
+</Layout>

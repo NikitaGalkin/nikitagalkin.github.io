@@ -1,0 +1,11 @@
+---
+const { locale, ru, en } = Astro.props;
+const current = locale === 'ru' ? ru : en;
+const other = locale === 'ru' ? en : ru;
+---
+{ru === en ? current : (
+  <span class="localized-text">
+    <span>{current}</span>
+    <span class="locale-spacing" lang={locale === 'ru' ? 'en' : 'ru'} aria-hidden="true">{other}</span>
+  </span>
+)}

@@ -10,4 +10,5 @@ export function languagePath(locale, path = '') {
 export const contact = {
   email: 'nik.gals01@gmail.com',
   telegram: 'https://t.me/NIxklag',
+  github: 'https://github.com/NikitaGalkin',
 };

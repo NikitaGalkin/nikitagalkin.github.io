@@ -626,7 +626,17 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); letter-spacing: -.055em; line-height
   font-size: .83rem;
   font-weight: 650;
 }
-.case-back-arrow { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 3px; background: var(--accent-surface); color: var(--accent); }
+.case-back-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+.case-back-arrow .icon { width: 21px; height: 21px; }
 .case-back:hover { color: var(--accent); border-color: var(--accent); }
 .case-back-compact { padding: 4px 6px; }
 .case-header h1, .missing h1 {

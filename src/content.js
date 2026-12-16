@@ -22,6 +22,8 @@ export const copy = {
     development: 'Разработка',
     people: 'Работа с командой',
     peopleSkills: ['Уточнение требований и согласование приоритетов', 'Самостоятельное ведение фич до рабочей сборки', 'Онбординг, обратная связь и демонстрации'],
+    belbinTitle: 'Командные роли по Белбину',
+    belbinScale: 'Самооценка по шкале от 0 до 10',
     languages: 'Языки',
     languagesList: [['Русский', 'Родной'], ['Английский', 'C1']],
     education: 'Образование',
@@ -67,6 +69,8 @@ export const copy = {
     development: 'Engineering',
     people: 'Team collaboration',
     peopleSkills: ['Requirements clarification and priority alignment', 'Feature ownership through to a working build', 'Onboarding, feedback, and live demos'],
+    belbinTitle: 'Belbin team roles',
+    belbinScale: 'Self-assessment on a scale from 0 to 10',
     languages: 'Languages',
     languagesList: [['Russian', 'Native'], ['English', 'C1']],
     education: 'Education',
@@ -95,6 +99,18 @@ export const skills = {
   production: ['Agile', 'Scrum', 'Kanban', 'Jira', 'Confluence'],
   development: ['Unreal Engine 5', 'C++', 'Blueprints', 'Git', 'Angular', 'React', 'C# / .NET'],
 };
+
+export const belbinRoles = [
+  { code: 'CO', score: 8, name: { ru: 'Координатор', en: 'Co-ordinator' } },
+  { code: 'CF', score: 10, name: { ru: 'Завершитель', en: 'Completer Finisher' } },
+  { code: 'PL', score: 9, name: { ru: 'Генератор идей', en: 'Plant' } },
+  { code: 'SH', score: 7, name: { ru: 'Формирователь', en: 'Shaper' } },
+  { code: 'IMP', score: 5, name: { ru: 'Реализатор', en: 'Implementer' } },
+  { code: 'ME', score: 3, name: { ru: 'Аналитик-оценщик', en: 'Monitor Evaluator' } },
+  { code: 'TW', score: 2, name: { ru: 'Командный игрок', en: 'Teamworker' } },
+  { code: 'RI', score: 2, name: { ru: 'Исследователь ресурсов', en: 'Resource Investigator' } },
+  { code: 'SP', score: 6, name: { ru: 'Специалист', en: 'Specialist' } },
+];
 
 export const projects = [
   {
@@ -161,9 +177,9 @@ export const projects = [
       type: 'Коммерческий опыт',
       summary: 'Разрабатывал интерактивные системы Цифрового двойника Москвы на UE5, отвечал за отдельные фичи и готовил демонстрационные сборки.',
       sections: [
-        ['Разработка и ответственность за фичи', 'В The Invaders работал над Цифровым двойником Москвы, проектом Департамента информационных технологий города Москвы. Разрабатывал интерактивные системы на Unreal Engine 5, уточнял требования к своим фичам и доводил их до демонстрационных сборок. Отвечал за веб-инструмент на Angular и участвовал в разработке инструментария для работы с контентом в UE5.'],
-        ['От разработки до показа', 'Готовил и проверял демонстрационные сборки перед презентациями. На выставке GITEX в Дубае отвечал за техническую подготовку сборки для стенда, исправлял ошибки на месте и помогал демонстрировать проект.'],
-        ['Вклад в команду', 'Помогал новым разработчикам разобраться в проекте и начать выполнять задачи. Меньше чем за полгода перешёл на позицию Middle Developer.'],
+        ['Разработка и зоны ответственности', 'В The Invaders работал над Цифровым двойником Москвы, проектом Департамента информационных технологий города Москвы. Разрабатывал интерактивные системы на Unreal Engine 5 и отвечал за реализацию отдельных функций от уточнения требований до включения в демонстрационные сборки. Разрабатывал веб-платформу на Angular и отвечал за её развитие. Участвовал в разработке инструментария для работы с контентом в UE5.'],
+        ['От разработки до показа', 'Готовил и проверял демонстрационные сборки перед презентациями. На выставке GITEX 2026 в Дубае отвечал за техническую подготовку сборки для стенда, исправлял ошибки на месте и помогал демонстрировать проект.'],
+        ['Вклад в команду', 'Помогал новым разработчикам разобраться в проекте и начать выполнять задачи. Меньше чем за полгода перешёл на позицию Middle Developer. Со временем стал самостоятельно вести разработку функций и отвечать за отдельные системы проекта.'],
       ],
     },
     en: {
@@ -172,9 +188,9 @@ export const projects = [
       type: 'Professional experience',
       summary: 'I developed interactive systems for Moscow’s Digital Twin in UE5, owned individual features, and prepared builds for live demos.',
       sections: [
-        ['Engineering and feature ownership', 'At The Invaders, I worked on Moscow’s Digital Twin, a project for the Moscow Department of Information Technology. I developed interactive systems in Unreal Engine 5, clarified requirements for the features I owned, and brought them through to demo builds. I owned development of an Angular web tool and contributed to content tooling in UE5.'],
-        ['From development to the show floor', 'I prepared and validated builds ahead of presentations. At GITEX in Dubai, I prepared the booth build, fixed issues on-site, and supported live project demos.'],
-        ['Team contributions', 'I helped onboard new developers so they could pick up project work. I progressed to a mid-level developer role in under six months.'],
+        ['Engineering and feature ownership', 'At The Invaders, I worked on Moscow’s Digital Twin, a project for the Moscow Department of Information Technology. I developed interactive systems in Unreal Engine 5 and took ownership of individual features from clarifying requirements through integration into demo builds. I also developed and owned the Angular web platform and contributed to content tooling in UE5.'],
+        ['From development to the show floor', 'I prepared and validated builds ahead of presentations. At GITEX 2026 in Dubai, I prepared the booth build, fixed issues on-site, and supported live project demos.'],
+        ['Team contributions', 'I helped onboard new developers so they could pick up project work. I progressed to a mid-level developer role in under six months. Over time, I began owning features end to end and took responsibility for specific project systems.'],
       ],
     },
   },
@@ -193,9 +209,9 @@ export const projects = [
       type: 'НИУ ВШЭ · 2019–2025',
       summary: 'Инструменты левел-дизайна на UE5, механики для 3D-шутера и прикладная разработка.',
       sections: [
-        ['Плагин для левел-дизайнеров', 'Разрабатывал в Unreal Engine 5 модуль генерации 2D-карт уровней по текстовому описанию. В магистерской работе исследовал, как встраивать интеллектуальные компоненты в рабочие процессы левел-дизайнеров.'],
+        ['Плагин для левел-дизайнеров', 'Плагин для Unreal Engine 5 предназначен для автоматизации создания карт уровней в редакторе. Я разрабатывал для него модуль генерации 2D-карт по текстовому описанию. В магистерской работе исследовал, как встраивать такие инструменты в рабочие процессы левел-дизайнеров.'],
         ['Игровые механики', 'В рамках бакалаврской ВКР разрабатывал основные механики научно-фантастического 3D-шутера на Unreal Engine 5 с использованием C++ и Blueprints.'],
-        ['Веб и десктоп', 'В учебных проектах разрабатывал CRM и приложения для цифровых товаров на C# и WPF. На производственной практике работал над административной панелью на React.'],
+        ['Веб и десктоп', 'В учебных проектах разрабатывал CRM и приложения для цифровых товаров на C# с использованием WPF. Во время производственной практики разрабатывал административную панель на React.'],
         ['EmbraceIT · кейс МТС Digital', 'Наша команда из пяти человек заняла первое место во внутреннем конкурсе курса магистратуры НИУ ВШЭ в марте 2025 года. Мы решали кейс МТС Digital о том, как оценить готовность инженеров к изменениям и найти тех, кто поможет внедрить новые практики. Разработали модель EmbraceIT, которая сопоставляет данные из Jira, Git и Confluence с картой взаимодействий в командах и обратной связью 360°, и предложили план её поэтапной проверки.'],
       ],
     },
@@ -204,9 +220,9 @@ export const projects = [
       type: 'HSE University · 2019–2025',
       summary: 'UE5 level design tooling, 3D shooter gameplay, and web and desktop development.',
       sections: [
-        ['Tools for level designers', 'I developed an Unreal Engine 5 module that generated 2D level maps from text descriptions. My master’s thesis explored how to integrate AI-assisted tools into level design workflows.'],
+        ['Plugin for level designers', 'The Unreal Engine 5 plugin was designed to automate level map creation in the editor. I developed its module for generating 2D maps from text descriptions. My master’s thesis explored how to integrate AI-assisted tools into level design workflows.'],
         ['Gameplay systems', 'For my bachelor’s thesis, I implemented core gameplay mechanics for a sci-fi 3D shooter in Unreal Engine 5 using C++ and Blueprints.'],
-        ['Web and desktop', 'I built desktop projects in C# and WPF, including CRM and digital goods applications, and worked on a React administration interface during an internship.'],
+        ['Web and desktop', 'In academic projects, I built CRM and digital goods applications in C# using WPF. During my internship, I developed an admin panel in React.'],
         ['EmbraceIT · MTS Digital case study', 'Our five-person team took first place in an internal competition for our master’s course at HSE University in March 2025. The MTS Digital case asked how to assess engineers’ readiness for change and identify colleagues who could help introduce new practices. We developed EmbraceIT, an assessment model that combines data from Jira, Git, and Confluence with a map of team interactions and 360-degree feedback, and proposed a plan to validate it in stages.'],
       ],
     },

@@ -487,22 +487,23 @@ p { line-height: 1.65; }
 h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); letter-spacing: -.055em; line-height: 1.08; font-weight: 700; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .project-card {
+  --card-tint-strength: 19%;
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-height: 276px;
   padding: 25px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 12%, var(--line));
   border-top: 2px solid var(--card-accent);
-  background: linear-gradient(146deg, var(--card-tint), transparent 68%), var(--panel);
+  background: linear-gradient(146deg, var(--card-tint), transparent 78%), var(--panel);
   transition: border-color 140ms;
 }
 .project-card:hover, .project-card:focus-within { border-color: var(--card-accent); }
 .game { --card-accent: var(--accent); }
 .studio { --card-accent: var(--studio-accent); }
 .tools { --card-accent: var(--tools-accent); }
-.game, .studio, .tools { --card-tint: color-mix(in srgb, var(--card-accent) 10%, var(--panel)); }
+.game, .studio, .tools { --card-tint: color-mix(in srgb, var(--card-accent) var(--card-tint-strength, 10%), var(--panel)); }
 .project-type { color: var(--card-accent, var(--accent)); }
 .project-card h3 { font-size: clamp(1.28rem, 2.2vw, 1.8rem); letter-spacing: -.045em; line-height: 1.2; }
 .project-affiliation, .case-affiliation { margin-top: 3px; color: var(--card-accent); font-size: .9rem; }

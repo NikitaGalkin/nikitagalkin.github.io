@@ -2,6 +2,7 @@
 import Layout from './Layout.astro';
 import LocalizedText from './LocalizedText.astro';
 import ProjectTags from './ProjectTags.astro';
+import TeamRoles from './TeamRoles.astro';
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { copy, projects, skills } from '../content.js';
@@ -87,6 +88,7 @@ const [givenName, ...familyName] = t.name.split(' ');
           ))}
         </dl>
       </div>
+      <TeamRoles {locale} />
       <div class="skill-panel ai-panel">
         <h3><Icon name="ai" /><LocalizedText {...text('aiTitle')} /></h3>
         <p><LocalizedText {...text('aiText')} /></p>

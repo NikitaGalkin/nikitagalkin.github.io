@@ -1,5 +1,6 @@
 ---
 import CaseNotes from '../components/CaseNotes.jsx';
+import CaseTimeline from '../components/CaseTimeline.astro';
 import Icon from '../components/Icon.astro';
 import Layout from '../components/Layout.astro';
 import LocalizedText from '../components/LocalizedText.astro';
@@ -25,17 +26,11 @@ const path = `projects/${project.slug}/`;
       <h1><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h1>
       {item.affiliation && <p class="case-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
       <p class="case-summary"><LocalizedText {locale} ru={project.ru.summary} en={project.en.summary} /></p>
-      <dl class="case-meta">
-        <div>
-          <dt><LocalizedText {locale} ru={copy.ru.caseRole} en={copy.en.caseRole} /></dt>
-          <dd><LocalizedText {locale} ru={project.ru.role} en={project.en.role} /></dd>
-        </div>
-        <div>
-          <dt><LocalizedText {locale} ru={copy.ru.casePeriod} en={copy.en.casePeriod} /></dt>
-          <dd><LocalizedText {locale} ru={project.ru.period} en={project.en.period} /></dd>
-        </div>
-      </dl>
-      <ProjectTags {project} {locale} />
+      <CaseTimeline {locale} milestones={project.timeline} />
+      <div class="case-stack">
+        {!project.tagGroups && <p class="case-stack-title"><LocalizedText {locale} ru={copy.ru.caseStack} en={copy.en.caseStack} /></p>}
+        <ProjectTags {project} {locale} />
+      </div>
     </header>
     <div class="case-body">
       {item.sections.map((_, index) => (
@@ -46,8 +41,8 @@ const path = `projects/${project.slug}/`;
       ))}
       {item.cases && (
         <section class="case-interactive">
-          <h2><span class="case-heading-icon"><Icon name="production" /></span><LocalizedText {locale} ru={project.ru.casesTitle} en={project.en.casesTitle} /></h2>
-          <CaseNotes client:visible notes={{ ru: project.ru.cases, en: project.en.cases }} {locale} />
+          <h2 id="coordination-cases"><span class="case-heading-icon"><Icon name="production" /></span><LocalizedText {locale} ru={project.ru.casesTitle} en={project.en.casesTitle} /></h2>
+          <CaseNotes client:visible notes={{ ru: project.ru.cases, en: project.en.cases }} {locale} headingId="coordination-cases" />
           <p class="case-source"><LocalizedText {locale} ru={project.ru.casesNote} en={project.en.casesNote} /></p>
         </section>
       )}

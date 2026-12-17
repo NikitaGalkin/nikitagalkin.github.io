@@ -9,6 +9,7 @@ import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { copy, interests, projects } from '../content.js';
 import { defaultFocus, focusModes, peopleSkillsFor, projectSummaryFor, projectTagsFor, skillOrderFor, skillTagsFor, skillTitleFor } from '../focus.js';
+import { resumePath } from '../resume-path.js';
 import { languagePath, sitePath } from '../site.js';
 
 const { locale } = Astro.props;
@@ -33,7 +34,12 @@ const text = (key) => ({ locale, ru: copy.ru[key], en: copy.en[key] });
       <figure class="hero-portrait">
         <img src={sitePath('portrait.webp')} alt={t.name} width="1200" height="1370" fetchpriority="high" />
       </figure>
-      <div class="hero-links"><ContactLinks /></div>
+      <div class="hero-links">
+        <ContactLinks />
+        <a class="resume-download" href={sitePath(resumePath(locale, defaultFocus))} data-resume-download download>
+          <Icon name="download" /><LocalizedText {...text('downloadResume')} />
+        </a>
+      </div>
     </div>
   </section>
 

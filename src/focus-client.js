@@ -4,7 +4,8 @@ import {
   peopleSkillsFor, projectOrderFor, projectSummaryFor, projectTagsFor, readFocus,
   skillOrderFor, skillTagsFor, skillTitleFor, tagText,
 } from './focus.js';
-import { languagePath } from './site.js';
+import { resumePath } from './resume-path.js';
+import { languagePath, sitePath } from './site.js';
 
 const locale = document.documentElement.lang === 'en' ? 'en' : 'ru';
 const otherLocale = locale === 'ru' ? 'en' : 'ru';
@@ -147,7 +148,10 @@ function applyFocus() {
     const projectOrder = projectOrderFor(mode);
     const page = document.querySelector('[data-focus-case]');
 
-    if (buttons.length) updateHome(mode, projectOrder);
+    if (buttons.length) {
+      updateHome(mode, projectOrder);
+      document.querySelector('[data-resume-download]').href = sitePath(resumePath(locale, focus));
+    }
     if (page) updateCase(page, mode, projectOrder);
     for (const menu of document.querySelectorAll('[data-focus-project-menu]')) {
       reorder(menu, 'data-focus-project', projectOrder);

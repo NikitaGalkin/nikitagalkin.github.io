@@ -18,15 +18,15 @@ const items = [
   <ul role="list">
     {items.map(([id, label]) => (
       <li>
-        <a href={`${home}#${id}`} data-section={id} aria-current={id === initialSection ? 'location' : undefined}>
+        <a href={`${home}#${id}`} data-focus-link data-section={id} aria-current={id === initialSection ? 'location' : undefined}>
           <LocalizedText locale={locale} ru={copy.ru[label]} en={copy.en[label]} />
         </a>
         {id === 'projects' && (
-          <ul class="timeline-projects" role="list">
+          <ul class="timeline-projects" data-focus-project-menu role="list">
             {projects.map((project) => {
               const projectPath = `projects/${project.slug}/`;
               return (
-                <li><a href={languagePath(locale, projectPath)} aria-current={path === projectPath ? 'page' : undefined}>
+                <li data-focus-project={project.slug}><a href={languagePath(locale, projectPath)} data-focus-link aria-current={path === projectPath ? 'page' : undefined}>
                   <LocalizedText {locale} ru={project.ru.title} en={project.en.title} />
                 </a></li>
               );

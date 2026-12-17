@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import type { CaseGallery } from '../case-galleries';
+
+interface Props {
+  locale: 'ru' | 'en';
+  gallery: CaseGallery;
+}
+
+const { locale, gallery: { title, photos, preserveFraming } } = Astro.props;
+const labels = {
+  ru: { previous: 'Предыдущее фото', next: 'Следующее фото', close: 'Закрыть' },
+  en: { previous: 'Previous photo', next: 'Next photo', close: 'Close' },
+}[locale];
+---
+
+<div class:list={['gallery', { 'preserve-framing': preserveFraming }]} role="group" aria-label={title[locale]} data-case-gallery>
+  {photos.map(({ image, ru, en }, index) => (
+    <a class="photo" href={image.src}>
+      <Image
+        src={image}
+        alt={locale === 'ru' ? ru : en}
+        width={960}
+        widths={[640, 960, Math.min(1440, image.width)]}
+        sizes={`(max-width: 640px) ${index === photos.length - 1 ? 100 : 50}vw, ${index >= 3 ? 520 : 350}px`}
+        format="webp"
+        quality={92}
+        loading="lazy"
+      />
+    </a>
+  ))}
+  <dialog aria-label={title[locale]}>
+    <div class="viewer" tabindex="-1" autofocus>
+      <form method="dialog">
+        <button type="submit" class="close" aria-label={labels.close}></button>
+      </form>
+      <img class="enlarged" alt="" />
+      <div class="controls">
+        <button type="button" data-step="-1" aria-label={labels.previous}>←</button>
+        <span class="caption" aria-live="polite"></span>
+        <button type="button" data-step="1" aria-label={labels.next}>→</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll('[data-case-gallery]')) {
+    const links = [...gallery.querySelectorAll<HTMLAnchorElement>('.photo')];
+    const dialog = gallery.querySelector('dialog');
+    const image = gallery.querySelector<HTMLImageElement>('.enlarged');
+    const caption = gallery.querySelector('.caption');
+    if (!dialog || !image || !caption || typeof dialog.showModal !== 'function') continue;
+
+    let active = 0;
+    let opener: HTMLAnchorElement | undefined;
+
+    const show = (index: number) => {
+      active = (index + links.length) % links.length;
+      const link = links[active];
+      image.alt = link.querySelector('img')!.alt;
+      image.src = link.href;
+      caption.textContent = image.alt;
+    };
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        show(index);
+        dialog.showModal();
+      });
+    });
+
+    for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => show(active + Number(button.dataset.step)));
+    }
+
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+  }
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(8px, 1.5vw, 14px);
+    margin-top: 20px;
+  }
+  .photo {
+    grid-column: span 2;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .photo:nth-of-type(n + 4) { grid-column: span 3; }
+  .photo:hover { border-color: var(--accent); }
+  .photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .preserve-framing .photo img { aspect-ratio: 16 / 9; object-fit: contain; }
+
+  dialog {
+    width: min(94vw, 1120px);
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 80%); }
+  .viewer:focus { outline: none; }
+  form { display: flex; justify-content: flex-end; padding: 8px 12px; }
+  .enlarged {
+    width: 100%;
+    height: min(calc(100dvh - 180px), 760px);
+    object-fit: contain;
+    background: #101317;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  .close { display: grid; place-items: center; padding: 0; }
+  .close::before, .close::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+  }
+  .close::before { transform: rotate(45deg); }
+  .close::after { transform: rotate(-45deg); }
+  button:focus-visible { outline-offset: -4px; }
+
+  @media (max-width: 640px) {
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery .photo { grid-column: auto; }
+    .gallery .photo:last-of-type { grid-column: span 2; }
+  }
+</style>

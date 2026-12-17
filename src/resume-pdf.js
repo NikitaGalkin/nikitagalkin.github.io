@@ -1,7 +1,6 @@
 import { createRequire } from 'node:module';
 import { buffer } from 'node:stream/consumers';
 import { PDFDocument } from 'pdfkit';
-import sharp from 'sharp';
 import { copy, projects } from './content.js';
 import { focusModes, projectOrderFor, projectSummaryFor, tagText } from './focus.js';
 import { contact, languagePath } from './site.js';
@@ -27,11 +26,11 @@ const highlights = {
   'the-invaders': {
     ru: [
       'Разработал веб-платформу на Angular и отвечал за её развитие. Участвовал в разработке инструментов для работы с контентом UE5.',
-      'Меньше чем за полгода перешёл на позицию Middle Developer. Отвечал за подготовку сборки для стенда на GITEX 2026 в Дубае.',
+      'Меньше чем за полгода перешёл на позицию Middle Developer. Отвечал за подготовку сборки для стенда на GITEX GLOBAL 2026 в Дубае.',
     ],
     en: [
       'Built and owned the Angular web platform and contributed to content tooling in UE5.',
-      'Progressed to a mid-level developer role in under six months. Prepared the booth build for GITEX 2026 in Dubai.',
+      'Progressed to a mid-level developer role in under six months. Prepared the booth build for GITEX GLOBAL 2026 in Dubai.',
     ],
   },
   'out-of-bounds': {
@@ -64,7 +63,7 @@ const palette = {
 };
 
 function section(pdf, title) {
-  pdf.moveDown(0.65);
+  pdf.moveDown(0.45);
   pdf.font(bold).fontSize(13).fillColor(palette.accent).text(title);
   const { left, right } = pdf.page.margins;
   const y = pdf.y + 2;
@@ -107,38 +106,32 @@ function projectEntry(pdf, project, mode, locale, portfolio) {
     pdf.text(projectSummaryFor(project, mode)[locale], { paragraphGap: 2 });
   }
   pdf.list(highlights[project.slug][locale], { bulletRadius: 1.4, bulletIndent: 3, textIndent: 11 });
-  pdf.moveDown(0.38);
+  pdf.moveDown(0.28);
 }
 
 export async function createResume(locale, focus, portfolio) {
   const t = copy[locale];
   const text = labels[locale];
   const mode = focusModes[focus];
-  const portrait = await sharp('public/portrait.webp')
-    .resize(400, 450, { position: 'north' })
-    .extract({ left: 60, top: 28, width: 280, height: 320 })
-    .jpeg({ quality: 85 })
-    .toBuffer();
+  const portraitSize = 164;
   const pdf = new PDFDocument({
     size: 'A4',
-    margins: { top: 36, right: 43, bottom: 36, left: 43 },
+    margins: { top: 30, right: 43, bottom: 30, left: 43 },
     bufferPages: true,
     lang: locale,
     info: { Title: `${t.name} · ${mode.headline[locale]}`, Author: t.name, Subject: text.resume },
   });
 
   const { top, right, left } = pdf.page.margins;
-  const portraitWidth = 112;
-  const portraitHeight = 128;
-  const portraitX = pdf.page.width - right - portraitWidth;
+  const portraitX = pdf.page.width - right - portraitSize;
   const headingWidth = portraitX - left - 18;
 
   pdf.font(bold).fontSize(31).fillColor(palette.ink).text(t.name, { width: headingWidth });
   pdf.fontSize(15).fillColor(palette.accent).text(mode.headline[locale], { width: headingWidth, paragraphGap: 5 });
   pdf.font(regular).fontSize(10.5).fillColor(palette.secondary).text(t.location, { width: headingWidth, paragraphGap: 4 });
   contacts(pdf, portfolio, text);
-  pdf.image(portrait, portraitX, top, { width: portraitWidth });
-  pdf.y = Math.max(pdf.y, top + portraitHeight);
+  pdf.image('src/assets/resume-portrait.jpg', portraitX, top, { width: portraitSize });
+  pdf.y = Math.max(pdf.y, top + portraitSize);
 
   section(pdf, text.profile);
   pdf.text(mode.intro[locale], { lineGap: 1 });

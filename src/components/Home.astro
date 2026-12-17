@@ -1,55 +1,59 @@
 ---
 import Layout from './Layout.astro';
+import FocusPicker from './FocusPicker.astro';
 import LocalizedText from './LocalizedText.astro';
 import ProjectTags from './ProjectTags.astro';
+import TagList from './TagList.astro';
 import TeamRoles from './TeamRoles.astro';
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
-import { copy, projects, skills } from '../content.js';
+import { copy, interests, projects } from '../content.js';
+import { defaultFocus, focusModes, peopleSkillsFor, projectSummaryFor, projectTagsFor, skillOrderFor, skillTagsFor, skillTitleFor } from '../focus.js';
 import { languagePath, sitePath } from '../site.js';
 
 const { locale } = Astro.props;
 const t = copy[locale];
+const mode = focusModes[defaultFocus];
 const text = (key) => ({ locale, ru: copy.ru[key], en: copy.en[key] });
-const [givenName, ...familyName] = t.name.split(' ');
 ---
 <Layout locale={locale}>
-  <section id="overview" class="hero" aria-labelledby="name">
-    <div class="hero-copy">
-      <h1 id="name"><span>{givenName}</span>{' '}<span>{familyName.join(' ')}</span></h1>
-      <div class="work-location">
-        <p class="location"><span class="location-marker" aria-hidden="true"></span><LocalizedText {...text('location')} /></p>
-        <p class="mobility"><Icon name="plane" /><LocalizedText {...text('mobility')} /></p>
+  <section id="overview" aria-labelledby="name">
+    <FocusPicker {locale} />
+    <div class="hero">
+      <div class="hero-copy">
+        <h1 id="name">{t.name}</h1>
+        <div class="work-location">
+          <p class="location"><span class="location-marker" aria-hidden="true"></span><LocalizedText {...text('location')} /></p>
+          <p class="mobility"><Icon name="plane" /><LocalizedText {...text('mobility')} /></p>
+        </div>
+        <p class="hero-role" data-focus-headline>{mode.headline[locale]}</p>
+        <p class="hero-intro" data-focus-intro><LocalizedText {locale} {...mode.intro} /></p>
+        <div class="hero-tags" data-focus-hero-tags><TagList {locale} tags={mode.heroTags} /></div>
       </div>
-      <div class="hero-role">
-        <p><LocalizedText {...text('role')} /></p>
-        <p><LocalizedText {...text('specialty')} /></p>
-      </div>
-      <p class="hero-intro"><LocalizedText {...text('intro')} /></p>
+      <figure class="hero-portrait">
+        <img src={sitePath('portrait.webp')} alt={t.name} width="1200" height="1370" fetchpriority="high" />
+      </figure>
       <div class="hero-links"><ContactLinks /></div>
     </div>
-    <figure class="hero-portrait">
-      <img src={sitePath('portrait.webp')} alt={t.name} width="1200" height="1370" fetchpriority="high" />
-    </figure>
   </section>
 
   <section id="projects" class="section" aria-labelledby="projects-title">
     <div class="section-heading">
       <h2 id="projects-title"><LocalizedText {...text('projects')} /></h2>
     </div>
-    <div class="project-grid">
+    <div class="project-grid" data-focus-project-grid>
       {projects.map((project) => {
         const item = project[locale];
         return (
-          <article class:list={['project-card', project.theme]}>
+          <article class:list={['project-card', project.theme]} data-focus-project={project.slug}>
             <p class="eyebrow project-type"><LocalizedText {locale} ru={project.ru.type} en={project.en.type} /></p>
             <div class="project-heading">
               <h3><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h3>
               {item.affiliation && <p class="project-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
             </div>
-            <p class="project-summary"><LocalizedText {locale} ru={project.ru.summary} en={project.en.summary} /></p>
-            <ProjectTags {project} {locale} />
-            <a class="card-link" href={languagePath(locale, `projects/${project.slug}/`)} aria-label={`${t.openCase} — ${item.title}`}>
+            <p class="project-summary" data-focus-summary><LocalizedText {locale} {...projectSummaryFor(project, mode)} /></p>
+            <div data-focus-tags><ProjectTags {locale} tagSet={projectTagsFor(project, mode)} /></div>
+            <a class="card-link" href={languagePath(locale, `projects/${project.slug}/`)} data-focus-link aria-label={`${t.openCase} — ${item.title}`}>
               <LocalizedText {...text('openCase')} /><span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -62,21 +66,17 @@ const [givenName, ...familyName] = t.name.split(' ');
     <div class="section-heading">
       <h2 id="skills-title"><LocalizedText {...text('skills')} /></h2>
     </div>
-    <div class="skills-grid">
-      {Object.entries(skills).map(([field, tags]) => (
-        <div class="skill-panel">
-          <h3><Icon name={field} /><LocalizedText {...text(field)} /></h3>
-          <ul class="tags" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul>
+    <div class="skills-grid" data-focus-skills>
+      {skillOrderFor(mode).map(field => (
+        <div class="skill-panel" data-focus-skill={field}>
+          <h3><Icon name={field} /><span data-focus-skill-title><LocalizedText {locale} {...skillTitleFor(field, mode)} /></span></h3>
+          {field === 'people' ? (
+            <ul class="people-skills" role="list">
+              {peopleSkillsFor(mode).map(skill => <li><LocalizedText {locale} {...skill} /></li>)}
+            </ul>
+          ) : <TagList {locale} tags={skillTagsFor(field, mode)} />}
         </div>
       ))}
-      <div class="skill-panel">
-        <h3><Icon name="people" /><LocalizedText {...text('people')} /></h3>
-        <ul class="people-skills" role="list">
-          {t.peopleSkills.map((_, index) => (
-            <li><LocalizedText {locale} ru={copy.ru.peopleSkills[index]} en={copy.en.peopleSkills[index]} /></li>
-          ))}
-        </ul>
-      </div>
       <div class="skill-panel">
         <h3><Icon name="languages" /><LocalizedText {...text('languages')} /></h3>
         <dl class="language-levels">
@@ -119,8 +119,12 @@ const [givenName, ...familyName] = t.name.split(' ');
       <h2 id="interests-title"><LocalizedText {...text('interestsTitle')} /></h2>
     </div>
     <div class="interests-panel">
-      <p><LocalizedText {...text('interestsText')} /></p>
-      <p><LocalizedText {...text('interestsDetails')} /></p>
+      {interests.map(({ icon, title, description }) => (
+        <div>
+          <h3><Icon name={icon} /><LocalizedText {locale} {...title} /></h3>
+          <p><LocalizedText {locale} {...description} /></p>
+        </div>
+      ))}
     </div>
   </section>
 </Layout>

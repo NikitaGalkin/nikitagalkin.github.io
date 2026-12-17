@@ -1,0 +1,8 @@
+---
+import { tagText } from '../focus.js';
+
+const { tags, locale } = Astro.props;
+---
+<ul class="tags" role="list">
+  {tags.map(tag => <li>{tagText(tag)[locale]}</li>)}
+</ul>

@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef, useState, useSyncExternalStore } from 'react';
+import { defaultFocus, focusChangeEvent, focusModes, readFocus } from '../focus.js';
 
 const labels = {
   ru: { challenge: 'Задача', action: 'Что я сделал', result: 'Результат' },
@@ -16,72 +17,88 @@ function CaseText({ locale, ru, en }) {
   );
 }
 
+function subscribeToFocus(notify) {
+  window.addEventListener('popstate', notify);
+  window.addEventListener(focusChangeEvent, notify);
+  return () => {
+    window.removeEventListener('popstate', notify);
+    window.removeEventListener(focusChangeEvent, notify);
+  };
+}
+
+const browserFocus = () => readFocus(window.location.search);
+const serverFocus = () => defaultFocus;
+
 export default function CaseNotes({ notes, locale, headingId }) {
-  const [selected, setSelected] = useState(0);
+  const focus = useSyncExternalStore(subscribeToFocus, browserFocus, serverFocus);
+  const [selectedId, setSelected] = useState(null);
   const instance = useId();
-  const tabs = useRef([]);
-  const cases = notes[locale];
+  const tabs = useRef({});
+  const order = focusModes[focus].noteOrder ?? notes.ru.map(({ id }) => id);
+  const selected = order.includes(selectedId) ? selectedId : order[0];
+  const russianNotes = new Map(notes.ru.map(note => [note.id, note]));
+  const englishNotes = new Map(notes.en.map(note => [note.id, note]));
 
   function navigateTabs(event, index) {
     let target;
     switch (event.key) {
       case 'ArrowLeft':
-        target = (index + cases.length - 1) % cases.length;
+        target = (index + order.length - 1) % order.length;
         break;
       case 'ArrowRight':
-        target = (index + 1) % cases.length;
+        target = (index + 1) % order.length;
         break;
       case 'Home':
         target = 0;
         break;
       case 'End':
-        target = cases.length - 1;
+        target = order.length - 1;
         break;
       default:
         return;
     }
 
     event.preventDefault();
-    setSelected(target);
-    tabs.current[target]?.focus();
+    setSelected(order[target]);
+    tabs.current[order[target]]?.focus();
   }
 
   return (
     <div className="case-notes">
       <div className="case-tabs" role="tablist" aria-labelledby={headingId}>
-        {cases.map((note, index) => (
+        {order.map((id, index) => (
           <button
-            key={note.label}
-            id={`${instance}-tab-${index}`}
+            key={id}
+            id={`${instance}-tab-${id}`}
             className="case-tab"
             type="button"
             role="tab"
-            aria-selected={index === selected}
-            aria-controls={`${instance}-panel-${index}`}
-            tabIndex={index === selected ? 0 : -1}
-            ref={(tab) => { tabs.current[index] = tab; }}
-            onClick={() => setSelected(index)}
+            aria-selected={id === selected}
+            aria-controls={`${instance}-panel-${id}`}
+            tabIndex={id === selected ? 0 : -1}
+            ref={(tab) => { tabs.current[id] = tab; }}
+            onClick={() => setSelected(id)}
             onKeyDown={(event) => navigateTabs(event, index)}
           >
-            <CaseText locale={locale} ru={notes.ru[index].label} en={notes.en[index].label} />
+            <CaseText locale={locale} ru={russianNotes.get(id).label} en={englishNotes.get(id).label} />
           </button>
         ))}
       </div>
-      {cases.map((note, index) => (
+      {order.map(id => (
         <div
-          key={note.label}
-          id={`${instance}-panel-${index}`}
+          key={id}
+          id={`${instance}-panel-${id}`}
           className="case-note"
           role="tabpanel"
-          aria-labelledby={`${instance}-tab-${index}`}
+          aria-labelledby={`${instance}-tab-${id}`}
           tabIndex={0}
-          hidden={index !== selected}
+          hidden={id !== selected}
         >
           <dl>
             {Object.keys(labels.ru).map((field) => (
               <div key={field}>
                 <dt><CaseText locale={locale} ru={labels.ru[field]} en={labels.en[field]} /></dt>
-                <dd><CaseText locale={locale} ru={notes.ru[index][field]} en={notes.en[index][field]} /></dd>
+                <dd><CaseText locale={locale} ru={russianNotes.get(id)[field]} en={englishNotes.get(id)[field]} /></dd>
               </div>
             ))}
           </dl>

@@ -1,5 +1,6 @@
 ---
 import { copy } from '../content.js';
+import { defaultFocus, focusModes } from '../focus.js';
 import { languagePath, sitePath } from '../site.js';
 import { defaultPalette, palettes } from '../themes.js';
 import CaseBack from './CaseBack.astro';
@@ -16,7 +17,8 @@ const otherLocale = locale === 'ru' ? 'en' : 'ru';
 const home = languagePath(locale);
 const alternate = languagePath(otherLocale, path);
 const pageUrl = languagePath(locale, path);
-const pageTitle = title ? `${title} / ${t.name}` : `${t.name} / ${t.role}`;
+const overview = focusModes[defaultFocus];
+const pageTitle = title ? `${title} / ${t.name}` : `${t.name} / ${overview.headline[locale]}`;
 const isHome = !path && !noindex;
 const isCase = path.startsWith('projects/');
 const paletteIds = palettes.map(({ id }) => id);
@@ -26,7 +28,7 @@ const paletteIds = palettes.map(({ id }) => id);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description ?? t.intro} />
+    <meta name="description" content={description ?? overview.intro[locale]} />
     <meta name="theme-color" content="#151b22" />
     <script is:inline define:vars={{ paletteIds }}>
       try {
@@ -71,8 +73,8 @@ const paletteIds = palettes.map(({ id }) => id);
             <details class="locale-picker" data-popover>
               <summary aria-label={`${t.siteLanguage} · ${locale.toUpperCase()}`}>{locale.toUpperCase()}</summary>
               <ul class="popover" role="list">
-                <li><a href={languagePath('ru', path)} lang="ru" hreflang="ru" aria-current={locale === 'ru' ? 'page' : undefined}>Русский</a></li>
-                <li><a href={languagePath('en', path)} lang="en" hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>English</a></li>
+                <li><a href={languagePath('ru', path)} data-focus-link lang="ru" hreflang="ru" aria-current={locale === 'ru' ? 'page' : undefined}>Русский</a></li>
+                <li><a href={languagePath('en', path)} data-focus-link lang="en" hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>English</a></li>
               </ul>
             </details>
           </div>
@@ -82,7 +84,7 @@ const paletteIds = palettes.map(({ id }) => id);
           <div class="footer-layout">
             {isHome && <div class="footer-intro">
               <h2 id="contact-title"><LocalizedText locale={locale} ru={copy.ru.contactTitle} en={copy.en.contactTitle} /></h2>
-              <p><LocalizedText locale={locale} ru={copy.ru.contactText} en={copy.en.contactText} /></p>
+              <p data-focus-contact><LocalizedText {locale} {...overview.contact} /></p>
             </div>}
             <div class="footer-actions">
               <ContactLinks />
@@ -95,6 +97,8 @@ const paletteIds = palettes.map(({ id }) => id);
       <Icon name="up" />
     </a>
     <script>
+      import '../focus-client.js';
+
       const backToTop = document.querySelector<HTMLAnchorElement>('.back-to-top');
       const footer = document.querySelector('.site-footer');
 

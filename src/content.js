@@ -1,9 +1,6 @@
 export const copy = {
   ru: {
     name: 'Никита Галкин',
-    role: 'Координатор игровых проектов',
-    specialty: 'Разработчик Unreal Engine 5',
-    intro: 'Координирую разработку и сам пишу код. Уточняю требования у команды и пользователей, проектирую механики и инструменты, довожу фичи до рабочей сборки.',
     location: 'Москва · гибрид или офис',
     mobility: 'Открыт к командировкам и международной релокации',
     navIntro: 'Обо мне',
@@ -30,12 +27,9 @@ export const copy = {
     school: 'НИУ ВШЭ',
     degrees: [['2019–2023', 'Бакалавриат', 'Программная инженерия'], ['2023–2025', 'Магистратура', 'Системная и программная инженерия']],
     aiTitle: 'ИИ в разработке',
-    aiText: 'Формирую своё видение решения на основе анализа задачи, требований и ограничений. Использую ИИ для обучения и разработки — от точечной помощи в Unreal Engine до создания коммерческих веб-инструментов. Сам проверяю код и довожу проект до рабочей версии.',
+    aiText: 'Использую ИИ как часть рабочего процесса: для поиска вариантов решения, прототипирования и реализации задач. Определяю требования и ограничения, анализирую сгенерированный код, вношу правки и проверяю функционал в рабочей сборке. Отвечаю за интеграцию и конечный результат.',
     interestsTitle: 'Вне работы',
-    interestsText: 'Считаю спорт неотъемлемой частью жизни. В свободное время играю на гитаре в группе с друзьями. Люблю проходить сюжетные игры, а в компании — зависать в угарных инди.',
-    interestsDetails: 'В повседневных вещах ценю точность и внимание к деталям. Кофе, например, завариваю через воронку, а музыку нередко слушаю на виниле )',
     contactTitle: 'Обсудим ваш проект',
-    contactText: 'Меня интересуют амбициозные игровые проекты, где люди горят разработкой. С удовольствием помогу выстроить внутренние процессы и сам возьмусь за разработку.',
     openCase: 'Открыть кейс',
     allCases: 'Все проекты',
     caseTimeline: 'Хронология проекта',
@@ -48,9 +42,6 @@ export const copy = {
   },
   en: {
     name: 'Nikita Galkin',
-    role: 'Game Production Coordinator',
-    specialty: 'Unreal Engine 5 Developer',
-    intro: 'I coordinate game development and write code. I clarify requirements with teams and users, design gameplay systems and tools, and take features through to working builds.',
     location: 'Moscow · hybrid or on-site',
     mobility: 'Open to business travel and international relocation',
     navIntro: 'About',
@@ -77,12 +68,9 @@ export const copy = {
     school: 'HSE University',
     degrees: [['2019–2023', 'Bachelor’s degree', 'Software Engineering'], ['2023–2025', 'Master’s degree', 'Systems and Software Engineering']],
     aiTitle: 'AI in development',
-    aiText: 'I start by understanding the problem and clarifying requirements and constraints so I can form my own view of the solution. I use AI to learn and develop software, from targeted help in Unreal Engine to building commercial web tools. I review the code myself and see the project through to a working version.',
+    aiText: 'I use AI as part of my development workflow to explore solutions, prototype ideas, and implement features. I define requirements and constraints, review generated code, make adjustments, and validate functionality in working builds. I take responsibility for integration and the final result.',
     interestsTitle: 'Outside work',
-    interestsText: 'Sports are an essential part of my life. In my spare time, I play guitar in a band with friends. I love playing through story-driven games and getting a group together for some chaotic indie games.',
-    interestsDetails: 'I appreciate precision and attention to detail in everyday life. I brew my coffee with a pour-over dripper and often put on a vinyl record :)',
     contactTitle: 'Let’s talk about your project',
-    contactText: 'I’m interested in ambitious games and teams that care deeply about making them. I’d love to help build the team’s production processes and get hands-on with development.',
     openCase: 'View case study',
     allCases: 'All projects',
     caseTimeline: 'Project timeline',
@@ -100,23 +88,50 @@ export const skills = {
   development: ['Unreal Engine 5', 'C++', 'Blueprints', 'Git', 'Angular', 'React', 'C# / .NET'],
 };
 
+export const interests = [
+  {
+    icon: 'mountains',
+    title: { ru: 'Спорт', en: 'Sports' },
+    description: {
+      ru: 'Люблю кататься на горных лыжах. Раньше играл в баскетбол, а сейчас занимаюсь вейтлифтингом и боевыми искусствами.',
+      en: 'I love downhill skiing. I used to play basketball, and now I train in weightlifting and martial arts.',
+    },
+  },
+  {
+    icon: 'game',
+    title: { ru: 'Игры', en: 'Games' },
+    description: {
+      ru: 'Люблю проходить сюжетные игры и стримить. С друзьями зависаем в угарных инди.',
+      en: 'I enjoy story-driven games and streaming. With friends, I like playing chaotic indie games.',
+    },
+  },
+  {
+    icon: 'headphones',
+    title: { ru: 'Музыка и кофе', en: 'Music and coffee' },
+    description: {
+      ru: 'Играю на гитаре, иногда в группе с друзьями. Нередко слушаю музыку на виниле. В повседневных вещах ценю точность и внимание к деталям. Кофе, например, завариваю через воронку.',
+      en: 'I play guitar, sometimes in a band with friends. I often listen to music on vinyl. I appreciate precision and attention to detail in everyday life. I brew my coffee with a pour-over dripper.',
+    },
+  },
+];
+
 export const belbinRoles = [
-  { code: 'CO', score: 8, name: { ru: 'Координатор', en: 'Co-ordinator' } },
+  { code: 'CO', score: 5, name: { ru: 'Координатор', en: 'Co-ordinator' } },
   { code: 'CF', score: 10, name: { ru: 'Завершитель', en: 'Completer Finisher' } },
   { code: 'PL', score: 9, name: { ru: 'Генератор идей', en: 'Plant' } },
-  { code: 'SH', score: 7, name: { ru: 'Формирователь', en: 'Shaper' } },
-  { code: 'IMP', score: 5, name: { ru: 'Реализатор', en: 'Implementer' } },
-  { code: 'ME', score: 3, name: { ru: 'Аналитик-оценщик', en: 'Monitor Evaluator' } },
-  { code: 'TW', score: 2, name: { ru: 'Командный игрок', en: 'Teamworker' } },
+  { code: 'SH', score: 8, name: { ru: 'Формирователь', en: 'Shaper' } },
+  { code: 'IMP', score: 8, name: { ru: 'Реализатор', en: 'Implementer' } },
+  { code: 'ME', score: 5, name: { ru: 'Аналитик-оценщик', en: 'Monitor Evaluator' } },
+  { code: 'TW', score: 5, name: { ru: 'Командный игрок', en: 'Teamworker' } },
   { code: 'RI', score: 2, name: { ru: 'Исследователь ресурсов', en: 'Resource Investigator' } },
-  { code: 'SP', score: 6, name: { ru: 'Специалист', en: 'Specialist' } },
+  { code: 'SP', score: 4, name: { ru: 'Специалист', en: 'Specialist' } },
 ];
 
 export const projects = [
   {
     slug: 'out-of-bounds',
     theme: 'game',
-    sectionIcons: ['target', 'unreal'],
+    sectionIcons: { challenge: 'target', contribution: 'unreal' },
     timeline: [
       { date: '2023', label: { ru: 'Старт разработки', en: 'Development starts' } },
       { current: true, gapAfter: true },
@@ -131,14 +146,14 @@ export const projects = [
       type: 'Инди-игра',
       summary: 'Координировал инди-команду, планировал спринты и разрабатывал игровые подсистемы на UE5.',
       sections: [
-        ['Задача', 'Организовать устойчивую разработку в инди-команде, участники которой работают над игрой в свободное время. В своей технической роли я также развивал игровые механики.'],
-        ['Мой вклад', 'Разбивал крупные задачи на части, вёл дорожную карту и задачи в Jira, поддерживал документацию в Confluence. Адаптировал планирование под доступное время команды и внедрял работу с рисками. Проектировал и разрабатывал игровые подсистемы на C++ и Blueprints.'],
+        ['challenge', 'Задача', 'Организовать устойчивую разработку в инди-команде, участники которой работают над игрой в свободное время. В своей технической роли я также развивал игровые механики.'],
+        ['contribution', 'Мой вклад', 'Разбивал крупные задачи на части, вёл дорожную карту и задачи в Jira, поддерживал документацию в Confluence. Адаптировал планирование под доступное время команды и внедрял работу с рисками. Проектировал и разрабатывал игровые подсистемы на C++ и Blueprints.'],
       ],
       casesTitle: 'Кейсы координации',
       cases: [
-        { label: 'Участие команды', challenge: 'Участники могли работать над игрой только после основной работы или учёбы.', action: 'Согласовал режим работы с командой и подбирал задачи, на которых разработчики могли применять и развивать нужные им навыки.', result: 'За год число разработчиков в команде удвоилось.' },
-        { label: 'Объём работ', challenge: 'Небольшая команда располагала ограниченным временем на разработку.', action: 'Упростил командные встречи, улучшил декомпозицию и стал планировать объём работ с учётом доступности команды и рисков.', result: 'По внутренним замерам команды средняя velocity выросла за год на 53,6%. Это показатель команды, рассчитанный по её собственной шкале оценки.' },
-        { label: 'Планирование', challenge: 'Срывы планов спринта сдвигали следующие этапы разработки.', action: 'Ввёл календарь доступности, регулярный разбор рисков и сравнение плана с результатами на Sprint Review.', result: 'В серии из 11 спринтов команда выполнила весь запланированный объём задач по своему трекеру.' },
+        { id: 'engagement', label: 'Участие команды', challenge: 'Участники могли работать над игрой только после основной работы или учёбы.', action: 'Согласовал режим работы с командой и подбирал задачи, на которых разработчики могли применять и развивать нужные им навыки.', result: 'За год число разработчиков в команде удвоилось.' },
+        { id: 'capacity', label: 'Объём работ', challenge: 'Небольшая команда располагала ограниченным временем на разработку.', action: 'Упростил командные встречи, улучшил декомпозицию и стал планировать объём работ с учётом доступности команды и рисков.', result: 'По внутренним замерам команды средняя velocity выросла за год на 53,6%. Это показатель команды, рассчитанный по её собственной шкале оценки.' },
+        { id: 'planning', label: 'Планирование', challenge: 'Срывы планов спринта сдвигали следующие этапы разработки.', action: 'Ввёл календарь доступности, регулярный разбор рисков и сравнение плана с результатами на Sprint Review.', result: 'В серии из 11 спринтов команда выполнила весь запланированный объём задач по своему трекеру.' },
       ],
       casesNote: 'Результаты по материалам внутреннего трекинга инди-проекта.',
     },
@@ -147,14 +162,14 @@ export const projects = [
       type: 'Indie game',
       summary: 'I coordinated an indie team, planned sprints, and built gameplay systems in UE5.',
       sections: [
-        ['The challenge', 'Build a sustainable production cadence for an indie team whose members contribute in their spare time. I also worked directly on the gameplay systems.'],
-        ['My contribution', 'I broke down large tasks, maintained the roadmap and Jira backlog, and kept Confluence documentation up to date. I adapted planning to the team’s capacity, introduced risk management practices, and designed and implemented gameplay systems in C++ and Blueprints.'],
+        ['challenge', 'The challenge', 'Build a sustainable production cadence for an indie team whose members contribute in their spare time. I also worked directly on the gameplay systems.'],
+        ['contribution', 'My contribution', 'I broke down large tasks, maintained the roadmap and Jira backlog, and kept Confluence documentation up to date. I adapted planning to the team’s capacity, introduced risk management practices, and designed and implemented gameplay systems in C++ and Blueprints.'],
       ],
       casesTitle: 'Production case notes',
       cases: [
-        { label: 'Team engagement', challenge: 'Team members contributed around work and study commitments.', action: 'I agreed on a workable schedule with the team and matched people with tasks that could help them build the skills they wanted to learn.', result: 'The developer count doubled over the course of a year.' },
-        { label: 'Team capacity', challenge: 'A small team had limited development time each week.', action: 'I streamlined meetings, improved task breakdown, and planned scope around team availability and risks.', result: 'The team’s internally tracked average velocity rose by 53.6% over the year, measured on its own estimation scale.' },
-        { label: 'Sprint planning', challenge: 'Missed sprint commitments affected later milestones.', action: 'I introduced a shared availability calendar, regular risk reviews, and a comparison of planned and delivered work at each Sprint Review.', result: 'The team tracker recorded completion of all planned work over a run of 11 sprints.' },
+        { id: 'engagement', label: 'Team engagement', challenge: 'Team members contributed around work and study commitments.', action: 'I agreed on a workable schedule with the team and matched people with tasks that could help them build the skills they wanted to learn.', result: 'The developer count doubled over the course of a year.' },
+        { id: 'capacity', label: 'Team capacity', challenge: 'A small team had limited development time each week.', action: 'I streamlined meetings, improved task breakdown, and planned scope around team availability and risks.', result: 'The team’s internally tracked average velocity rose by 53.6% over the year, measured on its own estimation scale.' },
+        { id: 'planning', label: 'Sprint planning', challenge: 'Missed sprint commitments affected later milestones.', action: 'I introduced a shared availability calendar, regular risk reviews, and a comparison of planned and delivered work at each Sprint Review.', result: 'The team tracker recorded completion of all planned work over a run of 11 sprints.' },
       ],
       casesNote: 'Results are based on the indie project’s internal tracking.',
     },
@@ -162,7 +177,7 @@ export const projects = [
   {
     slug: 'the-invaders',
     theme: 'studio',
-    sectionIcons: ['unreal', 'demo', 'people'],
+    sectionIcons: { engineering: 'unreal', demo: 'demo', team: 'people' },
     timeline: [
       { at: '2025-08-04', date: { ru: 'Август 2025', en: 'August 2025' }, label: { ru: 'Начало работы', en: 'Joined the team' } },
       { current: true },
@@ -177,9 +192,9 @@ export const projects = [
       type: 'Коммерческий опыт',
       summary: 'Разрабатывал интерактивные системы Цифрового двойника Москвы на UE5, отвечал за отдельные фичи и готовил демонстрационные сборки.',
       sections: [
-        ['Разработка и зоны ответственности', 'В The Invaders работал над Цифровым двойником Москвы, проектом Департамента информационных технологий города Москвы. Разрабатывал интерактивные системы на Unreal Engine 5 и отвечал за реализацию отдельных функций от уточнения требований до включения в демонстрационные сборки. Разрабатывал веб-платформу на Angular и отвечал за её развитие. Участвовал в разработке инструментария для работы с контентом в UE5.'],
-        ['От разработки до показа', 'Готовил и проверял демонстрационные сборки перед презентациями. На выставке GITEX 2026 в Дубае отвечал за техническую подготовку сборки для стенда, исправлял ошибки на месте и помогал демонстрировать проект.'],
-        ['Вклад в команду', 'Помогал новым разработчикам разобраться в проекте и начать выполнять задачи. Меньше чем за полгода перешёл на позицию Middle Developer. Со временем стал самостоятельно вести разработку функций и отвечать за отдельные системы проекта.'],
+        ['engineering', 'Разработка и зоны ответственности', 'В The Invaders работал над Цифровым двойником Москвы, проектом Департамента информационных технологий города Москвы. Разрабатывал интерактивные системы на Unreal Engine 5 и отвечал за реализацию отдельных функций от уточнения требований до включения в демонстрационные сборки. Разрабатывал веб-платформу на Angular и отвечал за её развитие. Участвовал в разработке инструментария для работы с контентом в UE5.'],
+        ['demo', 'От разработки до показа', 'Готовил и проверял демонстрационные сборки перед презентациями. На выставке GITEX 2026 в Дубае отвечал за техническую подготовку сборки для стенда, исправлял ошибки на месте и помогал демонстрировать проект.'],
+        ['team', 'Вклад в команду', 'Помогал новым разработчикам разобраться в проекте и начать выполнять задачи. Меньше чем за полгода перешёл на позицию Middle Developer. Со временем стал самостоятельно вести разработку функций и отвечать за отдельные системы проекта.'],
       ],
     },
     en: {
@@ -188,16 +203,16 @@ export const projects = [
       type: 'Professional experience',
       summary: 'I developed interactive systems for Moscow’s Digital Twin in UE5, owned individual features, and prepared builds for live demos.',
       sections: [
-        ['Engineering and feature ownership', 'At The Invaders, I worked on Moscow’s Digital Twin, a project for the Moscow Department of Information Technology. I developed interactive systems in Unreal Engine 5 and took ownership of individual features from clarifying requirements through integration into demo builds. I also developed and owned the Angular web platform and contributed to content tooling in UE5.'],
-        ['From development to the show floor', 'I prepared and validated builds ahead of presentations. At GITEX 2026 in Dubai, I prepared the booth build, fixed issues on-site, and supported live project demos.'],
-        ['Team contributions', 'I helped onboard new developers so they could pick up project work. I progressed to a mid-level developer role in under six months. Over time, I began owning features end to end and took responsibility for specific project systems.'],
+        ['engineering', 'Engineering and feature ownership', 'At The Invaders, I worked on Moscow’s Digital Twin, a project for the Moscow Department of Information Technology. I developed interactive systems in Unreal Engine 5 and took ownership of individual features from clarifying requirements through integration into demo builds. I also developed and owned the Angular web platform and contributed to content tooling in UE5.'],
+        ['demo', 'From development to the show floor', 'I prepared and validated builds ahead of presentations. At GITEX 2026 in Dubai, I prepared the booth build, fixed issues on-site, and supported live project demos.'],
+        ['team', 'Team contributions', 'I helped onboard new developers so they could pick up project work. I progressed to a mid-level developer role in under six months. Over time, I began owning features end to end and took responsibility for specific project systems.'],
       ],
     },
   },
   {
     slug: 'academic-work',
     theme: 'tools',
-    sectionIcons: ['unreal', 'game', 'react', 'mts'],
+    sectionIcons: { plugin: 'unreal', gameplay: 'game', web: 'react', embraceit: 'mts' },
     timeline: [
       { date: '2019', label: { ru: 'Начало обучения', en: 'Started university' } },
       { date: '2025', label: { ru: 'Выпуск', en: 'Graduated' }, gapAfter: true },
@@ -209,10 +224,10 @@ export const projects = [
       type: 'НИУ ВШЭ · 2019–2025',
       summary: 'Инструменты левел-дизайна на UE5, механики для 3D-шутера и прикладная разработка.',
       sections: [
-        ['Плагин для левел-дизайнеров', 'Плагин для Unreal Engine 5 предназначен для автоматизации создания карт уровней в редакторе. Я разрабатывал для него модуль генерации 2D-карт по текстовому описанию. В магистерской работе исследовал, как встраивать такие инструменты в рабочие процессы левел-дизайнеров.'],
-        ['Игровые механики', 'В рамках бакалаврской ВКР разрабатывал основные механики научно-фантастического 3D-шутера на Unreal Engine 5 с использованием C++ и Blueprints.'],
-        ['Веб и десктоп', 'В учебных проектах разрабатывал CRM и приложения для цифровых товаров на C# с использованием WPF. Во время производственной практики разрабатывал административную панель на React.'],
-        ['EmbraceIT · кейс МТС Digital', 'Наша команда из пяти человек заняла первое место во внутреннем конкурсе курса магистратуры НИУ ВШЭ в марте 2025 года. Мы решали кейс МТС Digital о том, как оценить готовность инженеров к изменениям и найти тех, кто поможет внедрить новые практики. Разработали модель EmbraceIT, которая сопоставляет данные из Jira, Git и Confluence с картой взаимодействий в командах и обратной связью 360°, и предложили план её поэтапной проверки.'],
+        ['plugin', 'Плагин для левел-дизайнеров', 'Плагин для Unreal Engine 5 предназначен для автоматизации создания карт уровней в редакторе. Я разрабатывал для него модуль генерации 2D-карт по текстовому описанию. В магистерской работе исследовал, как встраивать такие инструменты в рабочие процессы левел-дизайнеров.'],
+        ['gameplay', 'Игровые механики', 'В рамках бакалаврской ВКР разрабатывал основные механики научно-фантастического 3D-шутера на Unreal Engine 5 с использованием C++ и Blueprints.'],
+        ['web', 'Веб и десктоп', 'В учебных проектах разрабатывал CRM и приложения для цифровых товаров на C# с использованием WPF. Во время производственной практики разрабатывал административную панель на React.'],
+        ['embraceit', 'EmbraceIT · кейс МТС Digital', 'Наша команда из пяти человек заняла первое место во внутреннем конкурсе курса магистратуры НИУ ВШЭ в марте 2025 года. Мы решали кейс МТС Digital о том, как оценить готовность инженеров к изменениям и найти тех, кто поможет внедрить новые практики. Разработали модель EmbraceIT, которая сопоставляет данные из Jira, Git и Confluence с картой взаимодействий в командах и обратной связью 360°, и предложили план её поэтапной проверки.'],
       ],
     },
     en: {
@@ -220,10 +235,10 @@ export const projects = [
       type: 'HSE University · 2019–2025',
       summary: 'UE5 level design tooling, 3D shooter gameplay, and web and desktop development.',
       sections: [
-        ['Plugin for level designers', 'The Unreal Engine 5 plugin was designed to automate level map creation in the editor. I developed its module for generating 2D maps from text descriptions. My master’s thesis explored how to integrate AI-assisted tools into level design workflows.'],
-        ['Gameplay systems', 'For my bachelor’s thesis, I implemented core gameplay mechanics for a sci-fi 3D shooter in Unreal Engine 5 using C++ and Blueprints.'],
-        ['Web and desktop', 'In academic projects, I built CRM and digital goods applications in C# using WPF. During my internship, I developed an admin panel in React.'],
-        ['EmbraceIT · MTS Digital case study', 'Our five-person team took first place in an internal competition for our master’s course at HSE University in March 2025. The MTS Digital case asked how to assess engineers’ readiness for change and identify colleagues who could help introduce new practices. We developed EmbraceIT, an assessment model that combines data from Jira, Git, and Confluence with a map of team interactions and 360-degree feedback, and proposed a plan to validate it in stages.'],
+        ['plugin', 'Plugin for level designers', 'The Unreal Engine 5 plugin was designed to automate level map creation in the editor. I developed its module for generating 2D maps from text descriptions. My master’s thesis explored how to integrate AI-assisted tools into level design workflows.'],
+        ['gameplay', 'Gameplay systems', 'For my bachelor’s thesis, I implemented core gameplay mechanics for a sci-fi 3D shooter in Unreal Engine 5 using C++ and Blueprints.'],
+        ['web', 'Web and desktop', 'In academic projects, I built CRM and digital goods applications in C# using WPF. During my internship, I developed an admin panel in React.'],
+        ['embraceit', 'EmbraceIT · MTS Digital case study', 'Our five-person team took first place in an internal competition for our master’s course at HSE University in March 2025. The MTS Digital case asked how to assess engineers’ readiness for change and identify colleagues who could help introduce new practices. We developed EmbraceIT, an assessment model that combines data from Jira, Git, and Confluence with a map of team interactions and 360-degree feedback, and proposed a plan to validate it in stages.'],
       ],
     },
   },

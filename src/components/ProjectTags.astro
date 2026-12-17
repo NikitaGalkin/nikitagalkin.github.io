@@ -1,18 +1,19 @@
 ---
 import LocalizedText from './LocalizedText.astro';
+import TagList from './TagList.astro';
 import { copy } from '../content.js';
 
-const { project, locale } = Astro.props;
+const { tagSet, locale } = Astro.props;
 ---
-{project.tagGroups ? (
+{tagSet.groups ? (
   <dl class="tag-groups">
-    {project.tagGroups.map(({ label, tags }) => (
+    {tagSet.groups.map(({ label, tags }) => (
       <div>
         <dt><LocalizedText locale={locale} ru={copy.ru[label]} en={copy.en[label]} /></dt>
-        <dd><ul class="tags" role="list">{tags.map((tag) => <li>{tag}</li>)}</ul></dd>
+        <dd><TagList {locale} {tags} /></dd>
       </div>
     ))}
   </dl>
 ) : (
-  <ul class="tags" role="list">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+  <TagList {locale} tags={tagSet.tags} />
 )}

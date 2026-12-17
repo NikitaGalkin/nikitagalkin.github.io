@@ -1,10 +1,12 @@
 ---
 import CaseNotes from '../components/CaseNotes.jsx';
 import CaseTimeline from '../components/CaseTimeline.astro';
+import CaseGallery from '../components/CaseGallery.astro';
 import Icon from '../components/Icon.astro';
 import Layout from '../components/Layout.astro';
 import LocalizedText from '../components/LocalizedText.astro';
 import ProjectTags from '../components/ProjectTags.astro';
+import { caseGalleries } from '../case-galleries';
 import { copy, projects } from '../content.js';
 import { caseParagraphsFor, defaultFocus, focusModes, projectSummaryFor, projectTagsFor } from '../focus.js';
 import { languagePath } from '../site.js';
@@ -21,6 +23,7 @@ const item = project[locale];
 const mode = focusModes[defaultFocus];
 const enTitles = new Map(project.en.sections.map(([id, title]) => [id, title]));
 const path = `projects/${project.slug}/`;
+const galleries = caseGalleries[project.slug];
 ---
 <Layout locale={locale} path={path} title={item.title} description={item.summary}>
   <article class="case-page" data-focus-case={project.slug}>
@@ -42,6 +45,7 @@ const path = `projects/${project.slug}/`;
           <div data-focus-case-copy>
             {caseParagraphsFor(project, id, mode).map(paragraph => <p><LocalizedText {locale} {...paragraph} /></p>)}
           </div>
+          {galleries?.[id] && <CaseGallery {locale} gallery={galleries[id]} />}
         </section>
       ))}
       {item.cases && (

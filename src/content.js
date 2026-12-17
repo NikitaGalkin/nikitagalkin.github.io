@@ -195,7 +195,7 @@ export const projects = [
       summary: 'Разрабатывал интерактивные системы Цифрового двойника Москвы на UE5, отвечал за отдельные фичи и готовил демонстрационные сборки.',
       sections: [
         ['engineering', 'Разработка и зоны ответственности', 'В The Invaders работал над Цифровым двойником Москвы, проектом Департамента информационных технологий города Москвы. Разрабатывал интерактивные системы на Unreal Engine 5 и отвечал за реализацию отдельных функций от уточнения требований до включения в демонстрационные сборки. Разрабатывал веб-платформу на Angular и отвечал за её развитие. Участвовал в разработке инструментария для работы с контентом в UE5.'],
-        ['demo', 'От разработки до показа', 'Готовил и проверял демонстрационные сборки перед презентациями. На выставке GITEX 2026 в Дубае отвечал за техническую подготовку сборки для стенда, исправлял ошибки на месте и помогал демонстрировать проект.'],
+        ['demo', 'От разработки до показа', 'Готовил и проверял демонстрационные сборки перед презентациями. На выставке GITEX GLOBAL 2026 в Дубае отвечал за техническую подготовку сборки для стенда, исправлял ошибки на месте и помогал демонстрировать проект.'],
         ['team', 'Вклад в команду', 'Помогал новым разработчикам разобраться в проекте и начать выполнять задачи. Меньше чем за полгода перешёл на позицию Middle Developer. Со временем стал самостоятельно вести разработку функций и отвечать за отдельные системы проекта.'],
       ],
     },
@@ -206,7 +206,7 @@ export const projects = [
       summary: 'I developed interactive systems for Moscow’s Digital Twin in UE5, owned individual features, and prepared builds for live demos.',
       sections: [
         ['engineering', 'Engineering and feature ownership', 'At The Invaders, I worked on Moscow’s Digital Twin, a project for the Moscow Department of Information Technology. I developed interactive systems in Unreal Engine 5 and took ownership of individual features from clarifying requirements through integration into demo builds. I also developed and owned the Angular web platform and contributed to content tooling in UE5.'],
-        ['demo', 'From development to the show floor', 'I prepared and validated builds ahead of presentations. At GITEX 2026 in Dubai, I prepared the booth build, fixed issues on-site, and supported live project demos.'],
+        ['demo', 'From development to the show floor', 'I prepared and validated builds ahead of presentations. At GITEX GLOBAL 2026 in Dubai, I prepared the booth build, fixed issues on-site, and supported live project demos.'],
         ['team', 'Team contributions', 'I helped onboard new developers so they could pick up project work. I progressed to a mid-level developer role in under six months. Over time, I began owning features end to end and took responsibility for specific project systems.'],
       ],
     },

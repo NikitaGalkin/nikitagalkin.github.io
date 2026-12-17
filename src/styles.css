@@ -433,7 +433,8 @@ p { line-height: 1.65; }
 .hero-links {
   grid-column: 1 / -1;
   border-top: 1px solid var(--line);
-  padding: 6px var(--hero-inline-padding) 8px;
+  padding-block: 6px 8px;
+  padding-inline: var(--hero-inline-padding) 8px;
 }
 .contact-links a {
   display: inline-flex;
@@ -448,6 +449,21 @@ p { line-height: 1.65; }
 }
 .contact-links a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .contact-links .icon { color: var(--accent); }
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  margin-inline-start: auto;
+  padding-inline: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 650;
+}
+.resume-download .icon { width: 17px; height: 17px; }
+.resume-download:hover { border-color: var(--accent); background: var(--accent-surface); }
 .back-to-top:not([hidden]) {
   position: fixed;
   z-index: 2;
@@ -839,6 +855,8 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); letter-spacing: -.055em; line-height
 }
 
 @media (max-width: 490px) {
+  .hero-links { padding-inline-end: var(--hero-inline-padding); }
+  .resume-download { margin-inline-start: 0; }
   .skills-grid, .education-list { grid-template-columns: 1fr; }
   .education-list::before { display: none; }
   .education-list li { padding: 0 0 0 19px; }

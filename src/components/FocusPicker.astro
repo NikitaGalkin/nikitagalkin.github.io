@@ -1,0 +1,65 @@
+---
+import { defaultFocus, focusModes } from '../focus.js';
+
+const { locale } = Astro.props;
+const focusOrder = [defaultFocus, 'production', 'development', 'management', 'design'];
+const compactLabels = {
+  production: { ru: 'Производство', en: 'Production' },
+  management: { ru: 'Управление', en: 'Management' },
+  development: { ru: 'UE5', en: 'UE5' },
+  design: { ru: 'Дизайн', en: 'Design' },
+};
+---
+<div class="focus-picker" role="group" aria-label={locale === 'ru' ? 'Фокус портфолио' : 'Portfolio focus'}>
+  {focusOrder.map(id => {
+    const label = focusModes[id].label[locale];
+    return (
+      <button class="focus-tab" type="button" data-focus-option={id}
+        aria-pressed={id === defaultFocus ? 'true' : 'false'}
+        aria-label={id === 'development' ? (locale === 'ru' ? 'Разработка на UE5' : 'UE5 Development') : label}>
+        <span class="focus-tab-label">{label}</span>
+        <span class="focus-tab-compact">{compactLabels[id]?.[locale] ?? label}</span>
+      </button>
+    );
+  })}
+</div>
+
+<style>
+  .focus-picker {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    margin-bottom: -1px;
+  }
+  .focus-tab-compact { display: none; }
+  .focus-tab {
+    --tab-corner: 13px;
+    --tab-surface: color-mix(in srgb, var(--panel) 68%, var(--background));
+    min-width: min-content;
+    min-height: 38px;
+    padding: 7px 17px 7px 12px;
+    font-size: .82rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .focus-tab + .focus-tab { margin-inline-start: -6px; }
+  .focus-tab[aria-pressed="true"] { --tab-surface: var(--hero-start); }
+
+  @media (max-width: 760px) {
+    .focus-tab-label { display: none; }
+    .focus-tab-compact { display: inline; }
+    .focus-tab {
+      --tab-corner: clamp(6px, 1.6vw, 11px);
+      flex: 1 1 auto;
+      min-height: 34px;
+      padding: 6px clamp(7px, 1.8vw, 14px) 6px clamp(5px, 1.2vw, 10px);
+      font-size: clamp(.625rem, 2.8vw, .82rem);
+    }
+    .focus-tab + .focus-tab { margin-inline-start: -3px; }
+  }
+
+  @media (max-width: 319px) {
+    .focus-tab { --tab-corner: 5px; padding-inline: 4px 5px; }
+    .focus-tab + .focus-tab { margin-inline-start: -4px; }
+  }
+</style>

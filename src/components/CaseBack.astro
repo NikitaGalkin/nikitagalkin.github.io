@@ -5,7 +5,7 @@ import { copy } from '../content.js';
 
 const { locale, home, compact = false } = Astro.props;
 ---
-<a class:list={['case-back', { 'case-back-compact': compact }]} href={`${home}#projects`} aria-label={copy[locale].allCases}>
+<a class:list={['case-back', { 'case-back-compact': compact }]} href={`${home}#projects`} data-focus-link aria-label={copy[locale].allCases}>
   <span class="case-back-arrow"><Icon name="left" /></span>
   {!compact && <LocalizedText {locale} ru={copy.ru.allCases} en={copy.en.allCases} />}
 </a>

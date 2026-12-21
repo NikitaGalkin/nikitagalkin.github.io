@@ -1,10 +1,12 @@
 ---
 import LocalizedText from './LocalizedText.astro';
 import { copy, projects } from '../content.js';
+import { defaultFocus, focusModes, projectOrderFor } from '../focus.js';
 import { languagePath } from '../site.js';
 
 const { locale, home, path } = Astro.props;
 const initialSection = path.startsWith('projects/') ? 'projects' : 'overview';
+const orderedProjects = projectOrderFor(focusModes[defaultFocus]).map(slug => projects.find(project => project.slug === slug));
 const items = [
   ['overview', 'navIntro'],
   ['projects', 'navWork'],
@@ -23,7 +25,7 @@ const items = [
         </a>
         {id === 'projects' && (
           <ul class="timeline-projects" data-focus-project-menu role="list">
-            {projects.map((project) => {
+            {orderedProjects.map((project) => {
               const projectPath = `projects/${project.slug}/`;
               return (
                 <li data-focus-project={project.slug}><a href={languagePath(locale, projectPath)} data-focus-link aria-current={path === projectPath ? 'page' : undefined}>

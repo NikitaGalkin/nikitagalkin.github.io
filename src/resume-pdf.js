@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { buffer } from 'node:stream/consumers';
 import { PDFDocument } from 'pdfkit';
 import { copy, projects } from './content.js';
-import { focusModes, projectOrderFor, projectSummaryFor, tagText } from './focus.js';
+import { focusModes, projectOrderFor, tagText } from './focus.js';
 import { contact, languagePath } from './site.js';
 
 const require = createRequire(import.meta.url);
@@ -24,35 +24,30 @@ const toolsByFocus = {
 
 const highlights = {
   'the-invaders': {
-    ru: [
-      'Разработал веб-платформу на Angular и отвечал за её развитие. Участвовал в разработке инструментов для работы с контентом UE5.',
-      'Меньше чем за полгода перешёл на позицию Middle Developer. Отвечал за подготовку сборки для стенда на GITEX GLOBAL 2026 в Дубае.',
-    ],
-    en: [
-      'Built and owned the Angular web platform and contributed to content tooling in UE5.',
-      'Progressed to a mid-level developer role in under six months. Prepared the booth build for GITEX GLOBAL 2026 in Dubai.',
-    ],
+    ru: 'У подрядчика The Invaders разрабатываю Цифровой двойник Москвы и презентационные системы для мэра. Вёл веб-платформу на Angular и перешёл на позицию Middle Developer менее чем за полгода.',
+    en: 'At contractor The Invaders, I develop Moscow’s Digital Twin and presentation systems for the mayor. I owned the Angular web platform and progressed to a mid-level role in under six months.',
+  },
+  'international-experience': {
+    ru: 'Подготовил сборку Цифрового двойника Москвы для GITEX GLOBAL 2026 в Дубае, исправлял ошибки на месте и поддерживал демонстрации.',
+    en: 'Prepared Moscow’s Digital Twin build for GITEX GLOBAL 2026 in Dubai, fixed on-site issues, and supported live demos.',
   },
   'out-of-bounds': {
-    ru: [
-      'Вёл дорожную карту и задачи в Jira, поддерживал документацию в Confluence. Планировал работу с учётом доступности команды и рисков.',
-      'По внутренним данным проекта команда выполнила весь запланированный объём задач в 11 спринтах подряд.',
-    ],
-    en: [
-      'Maintained the roadmap, Jira backlog, and Confluence documentation. Planned work around team capacity and risks.',
-      'Internal project tracking recorded completion of all planned work over 11 consecutive sprints.',
-    ],
+    ru: 'Веду дорожную карту и задачи в Jira, планирую работу с учётом загрузки и рисков. По внутренним данным команда выполнила план 11 спринтов подряд.',
+    en: 'Maintain the roadmap and Jira backlog, planning around team capacity and risks. Internal tracking recorded delivery of all planned work over 11 consecutive sprints.',
   },
-  'academic-work': {
-    ru: [
-      'Разрабатывал модуль генерации карт уровней по текстовому описанию для плагина UE5.',
-      'В составе команды занял первое место во внутреннем конкурсе магистратуры НИУ ВШЭ по кейсу МТС Digital.',
-    ],
-    en: [
-      'Developed a module for generating level maps from text descriptions as part of a UE5 plugin.',
-      'My team placed first in an internal HSE master’s course competition for the MTS Digital case.',
-    ],
+  'mts-digital': {
+    ru: 'В составе команды занял первое место во внутреннем конкурсе магистратуры НИУ ВШЭ. Предложили модель оценки готовности инженеров к изменениям.',
+    en: 'My team placed first in an internal HSE master’s course competition with a model for assessing engineers’ readiness for change.',
   },
+  'unreal-dissertation': {
+    ru: 'Разрабатывал модуль генерации 2D-карт уровней по текстовому описанию для плагина UE5. Исследовал его применение в левел-дизайне.',
+    en: 'Developed a UE5 plugin module that generates 2D level maps from text and researched how it could fit into level design workflows.',
+  },
+};
+
+const technicalJoyride = {
+  ru: 'Разрабатываю игровые подсистемы на C++ и Blueprints в UE5: передвижение и анимацию персонажа, оружие, боевые взаимодействия и здоровье.',
+  en: 'Develop gameplay systems in UE5 using C++ and Blueprints, including character locomotion, animation, weapons, combat interactions and health.',
 };
 
 const palette = {
@@ -90,22 +85,19 @@ function contacts(pdf, portfolio, text) {
   pdf.text(`${text.portfolio} · ${portfolio.host}`, { link: portfolio.href, underline: true });
 }
 
-function projectEntry(pdf, project, mode, locale, portfolio) {
+function projectEntry(pdf, project, highlight, locale, portfolio) {
   const item = project[locale];
   const caseUrl = new URL(languagePath(locale, `projects/${project.slug}/`), portfolio);
   caseUrl.search = portfolio.search;
-  const start = project.timeline[0].date;
+  const start = project.timeline[0]?.date;
+  const date = typeof start === 'string' ? start : start?.[locale];
   const period = project.timeline[1]?.current
-    ? `${typeof start === 'string' ? start : start[locale]} — ${copy[locale].casePresent}`
-    : item.type;
+    ? `${date} - ${copy[locale].casePresent}`
+    : date ? `${date} · ${item.type}` : item.type;
 
   pdf.font(bold).fontSize(12).fillColor(palette.ink).text(item.title, { link: caseUrl.href });
   pdf.font(regular).fontSize(9.5).fillColor(palette.secondary).text(period);
-  pdf.fontSize(10.5).fillColor(palette.ink);
-  if (project.slug !== 'academic-work') {
-    pdf.text(projectSummaryFor(project, mode)[locale], { paragraphGap: 2 });
-  }
-  pdf.list(highlights[project.slug][locale], { bulletRadius: 1.4, bulletIndent: 3, textIndent: 11 });
+  pdf.fontSize(10.5).fillColor(palette.ink).text(highlight);
   pdf.moveDown(0.28);
 }
 
@@ -137,8 +129,12 @@ export async function createResume(locale, focus, portfolio) {
   pdf.text(mode.intro[locale], { lineGap: 1 });
 
   section(pdf, text.experience);
+  const technical = focus === 'development' || focus === 'design';
   for (const slug of projectOrderFor(mode)) {
-    projectEntry(pdf, projects.find(project => project.slug === slug), mode, locale, portfolio);
+    const highlight = technical && slug === 'out-of-bounds' ? technicalJoyride : highlights[slug];
+    if (highlight) {
+      projectEntry(pdf, projects.find(project => project.slug === slug), highlight[locale], locale, portfolio);
+    }
   }
 
   section(pdf, t.skills);

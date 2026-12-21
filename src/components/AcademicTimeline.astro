@@ -1,0 +1,26 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { academicTimeline } from '../academic-timeline.js';
+import { languagePath } from '../site.js';
+
+const { locale } = Astro.props;
+---
+
+<section class="academic-timeline" aria-labelledby="academic-timeline-title">
+  <h2 id="academic-timeline-title"><LocalizedText {locale} ru="Хронология проектов" en="Project timeline" /></h2>
+  <ol class="academic-entries" role="list">
+    {academicTimeline.map(({ id, date, title, description, project, section }) => (
+      <li id={section ? `timeline-${id}` : id}>
+        <span class="academic-date"><LocalizedText {locale} {...date} /></span>
+        <div class="academic-entry">
+          <h3>
+            <a href={project ? languagePath(locale, `projects/${project}/`) : `#${section ?? id}`} data-focus-link>
+              <LocalizedText {locale} {...title} /><span aria-hidden="true">{project ? '↗' : '↓'}</span>
+            </a>
+          </h3>
+          <p><LocalizedText {locale} {...description} /></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

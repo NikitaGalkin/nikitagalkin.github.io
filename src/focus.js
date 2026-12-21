@@ -3,6 +3,9 @@ import { copy, projects, skills } from './content.js';
 const localized = (ru, en = ru) => ({ ru, en });
 const joyride = 'out-of-bounds';
 const invaders = 'the-invaders';
+const international = 'international-experience';
+const mts = 'mts-digital';
+const dissertation = 'unreal-dissertation';
 const academic = 'academic-work';
 
 export const defaultFocus = 'overview';
@@ -37,6 +40,9 @@ const labelsRu = {
   "Level Design Workflows": "Процессы левел-дизайна",
   "Level Design Tools": "Инструменты левел-дизайна",
   "Interactive Systems": "Интерактивные системы",
+  "Release Validation": "Проверка сборок",
+  "Live Demos": "Живые демонстрации",
+  "Research": "Исследование",
 };
 
 const productionPractices = [
@@ -59,6 +65,7 @@ export const focusModes = {
       "I am interested in games and interactive products where I can combine engineering experience, feature development, and workflow improvement. I would be happy to discuss opportunities.",
     ),
     skillTags: { production: [...skills.production, ...productionPractices] },
+    projectOrder: [joyride, invaders, international, mts, dissertation, academic],
   },
   production: {
     label: localized("Игровое производство", "Production"),
@@ -81,9 +88,13 @@ export const focusModes = {
         "Коммерческий опыт ведения фич на UE5, подготовки демонстрационных сборок и онбординга разработчиков.",
         "Professional UE5 feature ownership, demo build preparation, and developer onboarding.",
       ),
-      [academic]: localized(
-        "Кейс EmbraceIT о внедрении изменений в инженерных командах и исследование интеграции ИИ-инструментов в процессы левел-дизайна.",
-        "EmbraceIT, a case study on introducing change in engineering teams, and research on integrating AI-assisted tools into level design workflows.",
+      [international]: localized(
+        "Подготовка и проверка сборки Цифрового двойника Москвы для стенда GITEX GLOBAL 2026 и техническая поддержка показов на выставке.",
+        "Preparing and validating the Moscow Digital Twin build for GITEX GLOBAL 2026 and providing technical support for live demos.",
+      ),
+      [mts]: localized(
+        "Первое место в кейсе МТС Digital. Команда предложила модель оценки готовности инженеров к изменениям и план её поэтапной проверки.",
+        "First place in the MTS Digital case competition. The team proposed a model for assessing engineers’ readiness for change and a plan to validate it in stages.",
       ),
     },
     peopleSkills: [
@@ -92,30 +103,31 @@ export const focusModes = {
       localized("Согласование задач с участниками", "Task alignment with team members"),
       localized("Документация и Sprint Review", "Documentation and Sprint Reviews"),
     ],
+    projectOrder: [joyride, international, invaders, mts, dissertation, academic],
     projectTags: {
       [joyride]: [['production', ['Sprint Planning', 'Roadmap Maintenance', 'Risk Management', 'Jira', 'Confluence']], ['development', ['Unreal Engine 5']]],
       [invaders]: [['production', ['Feature Ownership', 'Demo Builds', 'Onboarding', 'Jira']], ['development', ['Unreal Engine 5']]],
-      [academic]: ['Change Management (case study)', 'Team Collaboration', 'Level Design Workflows'],
+      [international]: [['production', ['Demo Builds', 'Release Validation', 'Live Demos']], ['development', ['Unreal Engine 5']]],
+      [mts]: ['Change Management (case study)', 'Team Collaboration'],
     },
     skillOrder: ['production', 'people', 'development'],
     skillTags: { production: [...productionPractices, ...skills.production] },
     caseOrder: {
-      [invaders]: ['demo', 'team', 'engineering'],
-      [academic]: ['embraceit', 'plugin', 'gameplay', 'web'],
+      [invaders]: ['presentations', 'team', 'engineering'],
     },
     noteOrder: planningFirst,
     caseLeads: {
       [joyride]: {
         challenge: localized(
-          'Производственная задача состояла в том, чтобы наладить предсказуемую работу команды, участники которой могли уделять проекту только свободное время.',
-          'The production challenge was to make work predictable for a team contributing in its spare time.',
+          'Для предсказуемого темпа разработки планирую спринты с учётом того, сколько времени участники могут выделить проекту.',
+          'To keep development predictable, I plan sprints around the time team members can give the project.',
         ),
         contribution: localized(
-          'Связывал дорожную карту со спринтами, декомпозицией задач и доступностью участников. На Sprint Review сверял план с фактическим результатом команды.',
-          'I connected the roadmap to sprint plans, task breakdown, and team availability. At Sprint Reviews I compared the plan with what the team delivered.',
+          'Связываю дорожную карту с планами спринтов и доступностью участников. На Sprint Review сверяю план с фактическим результатом команды.',
+          'I connect the roadmap to sprint plans and team availability. At Sprint Reviews I compare the plan with what the team delivers.',
         ),
       },
-      [academic]: {
+      [mts]: {
         embraceit: localized(
           'В этом учебном кейсе мы прорабатывали, как подготовить инженерную команду к внедрению новых практик.',
           'In this academic case, we explored how to prepare an engineering team to adopt new practices.',
@@ -140,13 +152,17 @@ export const focusModes = {
         "Ведение функционала интерактивного продукта от требований до сборки, ответственность за веб-платформу и взаимодействие с командой.",
         "End-to-end feature ownership for an interactive product, responsibility for its web platform, and team collaboration.",
       ),
-      [academic]: localized(
+      [mts]: localized(
         "EmbraceIT: командный кейс МТС Digital по оценке готовности инженеров к изменениям и планированию внедрения новых практик.",
         "EmbraceIT: an MTS Digital team case study on assessing engineers' readiness for change and planning the adoption of new practices.",
       ),
       [joyride]: localized(
         "Организация работы небольшой команды: декомпозиция, планирование загрузки, управление рисками и улучшение рабочих процессов.",
-        "Small-team coordination: task breakdown, capacity planning, risk management, and workflow improvement.",
+        "Small-team coordination: task breakdown, capacity planning, risk management and workflow improvement.",
+      ),
+      [international]: localized(
+        "Работа с выставочной сборкой и техническая поддержка демонстраций Цифрового двойника Москвы в Дубае.",
+        "Delivering the exhibition build and providing technical support for Moscow Digital Twin demos in Dubai.",
       ),
     },
     peopleSkills: [
@@ -154,32 +170,30 @@ export const focusModes = {
       localized("Декомпозиция и ведение задач", "Task breakdown and tracking"),
       localized("Взаимодействие с разработчиками и онбординг", "Developer collaboration and onboarding"),
     ],
-    projectOrder: [invaders, academic, joyride],
+    projectOrder: [invaders, mts, joyride, international, dissertation, academic],
     projectTags: {
       [joyride]: [['production', ['Task Breakdown', 'Capacity Planning', 'Risk Management', 'Jira']]],
       [invaders]: [['production', ['Feature Ownership', 'Requirements Clarification', 'Jira', 'Confluence']], ['development', ['Unreal Engine 5', 'Angular']]],
-      [academic]: ['EmbraceIT', 'Change Readiness (case study)', 'Team Collaboration'],
+      [mts]: ['EmbraceIT', 'Change Readiness (case study)', 'Team Collaboration'],
+      [international]: [['production', ['Demo Builds', 'Live Demos']]],
     },
     skillOrder: ['production', 'people', 'development'],
     skillTitles: { production: localized('Координация проектов', 'Project coordination') },
     skillTags: { production: [...productionPractices, ...skills.production] },
-    caseOrder: {
-      [invaders]: ['engineering', 'team', 'demo'],
-      [academic]: ['embraceit', 'plugin', 'web', 'gameplay'],
-    },
+    caseOrder: { [invaders]: ['engineering', 'team', 'presentations'] },
     noteOrder: planningFirst,
     caseLeads: {
       [joyride]: {
         challenge: localized(
-          'При ограниченном времени команды важно было заранее замечать риски и планировать объём работ, который участники могли выполнить.',
-          'With limited team time, the main challenge was identifying risks early and planning a scope the team could deliver.',
+          'При ограниченном времени команды важно замечать риски заранее и планировать объём работ, который участники могут выполнить.',
+          'With limited team time, the main challenge is identifying risks early and planning a scope the team can deliver.',
         ),
         contribution: localized(
-          'Делал планирование прозрачнее. Вёл задачи в Jira, разбивал крупные работы на части и корректировал объём спринта с учётом рисков и загрузки команды.',
-          'I made planning more transparent by tracking work in Jira, breaking down larger tasks, and adjusting sprint scope around risks and team capacity.',
+          'Делаю планирование прозрачнее: веду задачи в Jira и корректирую объём спринта с учётом рисков и загрузки команды.',
+          'I make planning more transparent by tracking work in Jira and adjusting sprint scope around risks and team capacity.',
         ),
       },
-      [academic]: {
+      [mts]: {
         embraceit: localized(
           'В кейсе EmbraceIT команда предложила план поэтапной проверки решения для внедрения изменений в инженерных командах.',
           'In EmbraceIT, the team proposed a staged validation plan for an approach to introducing change in engineering teams.',
@@ -196,7 +210,7 @@ export const focusModes = {
     ),
     heroTags: ["Unreal Engine 5", "C++", "Blueprints", "Gameplay Development", "System Design", "Feature Ownership"],
     contact: localized(
-      "Интересуют задачи на Unreal Engine 5, особенно интерактивные продукты и игры, где можно отвечать за функционал целиком — от требований до рабочей сборки.",
+      "Интересуют задачи на Unreal Engine 5, особенно интерактивные продукты и игры, где можно отвечать за функционал целиком - от требований до рабочей сборки.",
       "I am interested in Unreal Engine 5 roles, particularly games and interactive products where I can own features from requirements to working builds.",
     ),
     summaries: {
@@ -209,8 +223,12 @@ export const focusModes = {
         "Development of movement and shooting systems for a sci-fi third-person shooter in Unreal Engine 5.",
       ),
       [academic]: localized(
-        "UE5-плагин для левел-дизайна, механики 3D-шутера и прикладная веб- и десктоп-разработка.",
-        "A UE5 level design plugin, 3D shooter mechanics, and web and desktop development.",
+        "Игровые механики на UE5, административная панель на React и десктоп-приложения на C# и WPF.",
+        "UE5 gameplay mechanics, a React admin panel, and desktop applications in C# and WPF.",
+      ),
+      [dissertation]: localized(
+        "Модуль генерации 2D-карт уровней по текстовому описанию внутри редактора Unreal Engine 5.",
+        "A module that generates 2D level maps from text descriptions inside the Unreal Engine 5 editor.",
       ),
     },
     peopleSkills: [
@@ -218,11 +236,12 @@ export const focusModes = {
       localized("Проверка и демонстрации", "Validation and demos"),
       localized("Онбординг разработчиков", "Developer onboarding"),
     ],
-    projectOrder: [invaders, joyride, academic],
+    projectOrder: [invaders, joyride, dissertation, international, mts, academic],
     projectTags: {
       [joyride]: [['development', ['Unreal Engine 5', 'C++', 'Blueprints', 'Gameplay Development']]],
       [invaders]: [['development', ['Unreal Engine 5', 'C++', 'Blueprints', 'Angular', 'Feature Ownership']]],
       [academic]: ['Unreal Engine 5', 'C++', 'React', 'C# / WPF'],
+      [dissertation]: ['Unreal Engine 5', 'Level Design Tools', 'Technical Tools'],
     },
     skillOrder: ['development', 'people', 'production'],
     skillTags: {
@@ -234,14 +253,8 @@ export const focusModes = {
     caseLeads: {
       [joyride]: {
         contribution: localized(
-          'На UE5 работаю с C++ и Blueprints и отвечаю за подсистемы передвижения и стрельбы. Прорабатывал взаимодействие выстрелов с материалами, пробитие, рикошеты и обработку попаданий. Подсистемы находятся в разработке.',
-          'I work in UE5 with C++ and Blueprints and own the movement and shooting systems. My work includes shot interactions with materials, penetration, ricochets, and hit handling. The systems are still in development.',
-        ),
-      },
-      [academic]: {
-        plugin: localized(
-          'Мой технический вклад в плагин сосредоточен на генерации карт внутри редактора UE5.',
-          'My engineering contribution to the plugin focused on map generation inside the UE5 editor.',
+          'Веду разработку игровых подсистем в UE5 от проектирования до реализации. Подсистемы продолжают развиваться вместе с игрой.',
+          'I own gameplay systems in UE5 from design through implementation. The systems continue to evolve as we develop the game.',
         ),
       },
     },
@@ -261,11 +274,15 @@ export const focusModes = {
     summaries: {
       [joyride]: localized(
         "Проектирование и прототипирование отдельных механик научно-фантастического TPS: передвижение, стрельба и взаимодействие с материалами.",
-        "Designing and prototyping individual mechanics for a sci-fi third-person shooter: movement, shooting, and material interactions.",
+        "Designing and prototyping individual mechanics for a sci-fi third-person shooter: movement, shooting and material interactions.",
       ),
       [academic]: localized(
-        "Исследование инструментов для левел-дизайнеров и разработка базовых механик научно-фантастического 3D-шутера.",
-        "Research into tools for level designers and development of core mechanics for a sci-fi 3D shooter.",
+        "Разработка базовых механик научно-фантастического 3D-шутера в рамках бакалаврской ВКР и другие проекты НИУ ВШЭ.",
+        "Core mechanics for a sci-fi 3D shooter developed for my bachelor’s thesis, alongside other HSE projects.",
+      ),
+      [dissertation]: localized(
+        "Исследование того, как встроить генерацию карт по текстовому описанию в рабочий процесс левел-дизайнера.",
+        "Research into how text-to-map generation can fit into a level designer’s workflow.",
       ),
       [invaders]: localized(
         "Проектирование и реализация интерактивного функционала на UE5, уточнение требований и разработка инструментов работы с контентом.",
@@ -277,11 +294,12 @@ export const focusModes = {
       localized("Прототипирование и реализация", "Prototyping and implementation"),
       localized("Получение обратной связи в процессе разработки", "Gathering feedback during development"),
     ],
-    projectOrder: [joyride, academic, invaders],
+    projectOrder: [joyride, dissertation, invaders, international, mts, academic],
     projectTags: {
       [joyride]: [['development', ['Gameplay Mechanics', 'Prototyping', 'Unreal Engine 5', 'Blueprints']]],
       [invaders]: [['development', ['Interactive Systems', 'Technical Tools', 'Unreal Engine 5']]],
-      [academic]: ['Level Design Tools', 'Gameplay Mechanics', 'Unreal Engine 5'],
+      [academic]: ['Gameplay Mechanics', 'Unreal Engine 5', 'Blueprints'],
+      [dissertation]: ['Level Design Workflows', 'Level Design Tools', 'Research'],
     },
     skillOrder: ['development', 'production', 'people'],
     skillTitles: { development: localized('Игровые механики и инструменты', 'Gameplay & technical tools') },
@@ -291,12 +309,11 @@ export const focusModes = {
         'Technical Tools', 'Git', 'Angular', 'React', 'C# / .NET',
       ],
     },
-    caseOrder: { [academic]: ['gameplay', 'plugin', 'embraceit', 'web'] },
     caseLeads: {
       [joyride]: {
         contribution: localized(
-          'Прорабатываю правила и ограничения механик передвижения и стрельбы, проектирую и прототипирую их на UE5. Среди задач по стрельбе были взаимодействие с материалами, пробитие, рикошеты и обработка попаданий. Механики находятся в разработке.',
-          'I explore the rules and constraints of movement and shooting, then design and prototype these mechanics in UE5. The shooting work includes material interactions, penetration, ricochets, and hit handling. The mechanics are still in development.',
+          'В геймдизайне прорабатываю правила и ограничения механик, затем проверяю их в прототипах на UE5.',
+          'My game design work includes defining the rules and constraints of mechanics and testing them in UE5 prototypes.',
         ),
       },
       [academic]: {
@@ -367,7 +384,9 @@ export function caseSectionOrderFor(project, mode) {
 export function caseParagraphsFor(project, id, mode) {
   const ru = project.ru.sections.find(([sectionId]) => sectionId === id);
   const en = project.en.sections.find(([sectionId]) => sectionId === id);
-  const base = localized(ru[2], en[2]);
+  const enParagraphs = en[2].split('\n\n');
+  const paragraphs = ru[2].split('\n\n').map((text, index) => localized(text, enParagraphs[index]));
   const lead = mode.caseLeads?.[project.slug]?.[id];
-  return lead ? [lead, base] : [base];
+  if (lead) paragraphs.splice(paragraphs.length > 1 ? 1 : 0, 0, lead);
+  return paragraphs;
 }

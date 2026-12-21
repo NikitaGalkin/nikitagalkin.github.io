@@ -1,6 +1,8 @@
 ---
+import AcademicTimeline from '../components/AcademicTimeline.astro';
 import CaseNotes from '../components/CaseNotes.jsx';
 import CaseTimeline from '../components/CaseTimeline.astro';
+import CaseVideo from '../components/CaseVideo.astro';
 import CaseGallery from '../components/CaseGallery.astro';
 import Icon from '../components/Icon.astro';
 import Layout from '../components/Layout.astro';
@@ -8,39 +10,63 @@ import LocalizedText from '../components/LocalizedText.astro';
 import ProjectTags from '../components/ProjectTags.astro';
 import { caseGalleries } from '../case-galleries';
 import { copy, projects } from '../content.js';
-import { caseParagraphsFor, defaultFocus, focusModes, projectSummaryFor, projectTagsFor } from '../focus.js';
+import { caseParagraphsFor, defaultFocus, focusModes, projectOrderFor, projectSummaryFor, projectTagsFor } from '../focus.js';
+import { nextProjectSlug } from '../project-navigation.js';
 import { languagePath } from '../site.js';
 
 export function getStaticPaths() {
-  return ['ru', 'en'].flatMap((locale) => projects.map((project, index) => ({
+  return ['ru', 'en'].flatMap((locale) => projects.map((project) => ({
     params: { path: `${locale === 'en' ? 'en/' : ''}projects/${project.slug}` },
-    props: { project, locale, next: projects[index + 1] ?? projects[0] },
+    props: { project, locale },
   })));
 }
 
-const { project, locale, next } = Astro.props;
+const { project, locale } = Astro.props;
 const item = project[locale];
 const mode = focusModes[defaultFocus];
 const enTitles = new Map(project.en.sections.map(([id, title]) => [id, title]));
 const path = `projects/${project.slug}/`;
 const galleries = caseGalleries[project.slug];
+const nextSlug = nextProjectSlug(project.slug, projectOrderFor(mode));
+const next = projects.find(({ slug }) => slug === nextSlug);
+const isAcademicOverview = project.slug === 'academic-work';
+const hasVideo = project.slug === 'out-of-bounds';
+const isAcademicCase = ['mts-digital', 'unreal-dissertation'].includes(project.slug);
+const relatedCases = {
+  'the-invaders': {
+    slug: 'international-experience',
+    id: 'demo',
+    label: { ru: 'Демонстрация на GITEX GLOBAL 2026', en: 'The demo at GITEX GLOBAL 2026' },
+  },
+  'international-experience': {
+    slug: 'the-invaders',
+    label: { ru: 'Основной проект', en: 'Main project' },
+  },
+};
+const relation = relatedCases[project.slug];
+const related = relation && projects.find(({ slug }) => slug === relation.slug);
 ---
 <Layout locale={locale} path={path} title={item.title} description={item.summary}>
   <article class="case-page" data-focus-case={project.slug}>
     <header class:list={['case-header', project.theme]}>
-      <p class="eyebrow project-type"><LocalizedText {locale} ru={project.ru.type} en={project.en.type} /></p>
-      <h1><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h1>
-      {item.affiliation && <p class="case-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
-      <p class="case-summary" data-focus-summary><LocalizedText {locale} {...projectSummaryFor(project, mode)} /></p>
-      <CaseTimeline {locale} milestones={project.timeline} />
+      <div class:list={['case-intro', { 'case-intro-video': hasVideo }]}>
+        {hasVideo && <CaseVideo />}
+        <p class="eyebrow project-type"><LocalizedText {locale} ru={project.ru.type} en={project.en.type} /></p>
+        <h1><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h1>
+        {item.affiliation && <p class="case-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
+        {item.overview && <p class="case-overview">{item.overview}</p>}
+        <p class="case-summary" data-focus-summary={isAcademicOverview ? undefined : ''}><LocalizedText {locale} {...projectSummaryFor(project, mode)} /></p>
+      </div>
+      {!isAcademicOverview && <CaseTimeline {locale} milestones={project.timeline} />}
       <div class="case-stack">
         {!project.tagGroups && <p class="case-stack-title"><LocalizedText {locale} ru={copy.ru.caseStack} en={copy.en.caseStack} /></p>}
         <div data-focus-tags><ProjectTags {locale} tagSet={projectTagsFor(project, mode, true)} /></div>
       </div>
     </header>
     <div class="case-body" data-focus-case-body>
+      {isAcademicOverview && <AcademicTimeline {locale} />}
       {project.ru.sections.map(([id, title]) => (
-        <section data-focus-case-section={id}>
+        <section id={id} data-focus-case-section={id}>
           <h2><span class="case-heading-icon"><Icon name={project.sectionIcons[id]} /></span><LocalizedText {locale} ru={title} en={enTitles.get(id)} /></h2>
           <div data-focus-case-copy>
             {caseParagraphsFor(project, id, mode).map(paragraph => <p><LocalizedText {locale} {...paragraph} /></p>)}
@@ -55,9 +81,18 @@ const galleries = caseGalleries[project.slug];
           <p class="case-source"><LocalizedText {locale} ru={project.ru.casesNote} en={project.en.casesNote} /></p>
         </section>
       )}
+      {related && (
+        <a id={relation.id} class="related-case" href={languagePath(locale, `projects/${related.slug}/`)} data-focus-link>
+          <span>
+            <small><LocalizedText {locale} {...relation.label} /></small>
+            <strong><LocalizedText {locale} ru={related.ru.title} en={related.en.title} /></strong>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
     </div>
     <a class="next-case" href={languagePath(locale, `projects/${next.slug}/`)} data-focus-next data-focus-link>
-      <span><LocalizedText {locale} ru={copy.ru.nextCase} en={copy.en.nextCase} />
+      <span><LocalizedText {locale} ru={isAcademicCase ? 'Далее по хронологии обучения' : copy.ru.nextCase} en={isAcademicCase ? 'Next in the academic timeline' : copy.en.nextCase} />
         <strong data-focus-next-title><LocalizedText {locale} ru={next.ru.title} en={next.en.title} /></strong>
       </span>
       <span aria-hidden="true">↗</span>

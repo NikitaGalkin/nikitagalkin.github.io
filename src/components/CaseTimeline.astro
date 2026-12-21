@@ -10,7 +10,7 @@ const timestamps = milestones.map(({ at, date, current }) =>
 const positions = getTimelinePositions(timestamps);
 const gapIndex = milestones.findIndex((milestone) => milestone.gapAfter);
 ---
-<ol class="case-timeline" role="list" aria-label={copy[locale].caseTimeline} style={`--timeline-solid-end:${positions[gapIndex] ?? 100}%`}>
+<ol class:list={['case-timeline', { 'case-timeline-single': milestones.length === 1 }]} role="list" aria-label={copy[locale].caseTimeline} style={`--timeline-solid-end:${positions[gapIndex] ?? 100}%`}>
   {milestones.map(({ date, label, current, gapAfter, planned }, index) => (
     <li class:list={[{ 'case-timeline-current': current, 'case-timeline-planned': planned }]} data-timeline-time={timestamps[index] ?? 'present'} data-timeline-gap={gapAfter ? '' : undefined} style={`--timeline-position:${positions[index]}%`}>
       <span class="case-timeline-dot" aria-hidden="true"></span>

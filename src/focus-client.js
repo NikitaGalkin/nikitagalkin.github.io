@@ -5,6 +5,7 @@ import {
   skillOrderFor, skillTagsFor, skillTitleFor, tagText,
 } from './focus.js';
 import { resumePath } from './resume-path.js';
+import { nextProjectSlug } from './project-navigation.js';
 import { languagePath, sitePath } from './site.js';
 
 const locale = document.documentElement.lang === 'en' ? 'en' : 'ru';
@@ -111,7 +112,7 @@ function updateHome(mode, projectOrder) {
 
 function updateCase(page, mode, projectOrder) {
   const project = projectBySlug.get(page.dataset.focusCase);
-  page.querySelector('[data-focus-summary]').replaceChildren(localizedNode(projectSummaryFor(project, mode)));
+  page.querySelector('[data-focus-summary]')?.replaceChildren(localizedNode(projectSummaryFor(project, mode)));
   updateProjectTags(page.querySelector('[data-focus-tags]'), projectTagsFor(project, mode, true));
 
   const body = page.querySelector('[data-focus-case-body]');
@@ -121,7 +122,7 @@ function updateCase(page, mode, projectOrder) {
     section.querySelector('[data-focus-case-copy]').replaceChildren(...paragraphs.map(text => localizedElement('p', text)));
   }
 
-  const nextSlug = projectOrder[(projectOrder.indexOf(project.slug) + 1) % projectOrder.length];
+  const nextSlug = nextProjectSlug(project.slug, projectOrder);
   const next = projectBySlug.get(nextSlug);
   const link = page.querySelector('[data-focus-next]');
   link.href = languagePath(locale, `projects/${nextSlug}/`);

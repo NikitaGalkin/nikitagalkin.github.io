@@ -8,7 +8,7 @@ import TeamRoles from './TeamRoles.astro';
 import ContactLinks from './ContactLinks.astro';
 import Icon from './Icon.astro';
 import { copy, interests, projects } from '../content.js';
-import { defaultFocus, focusModes, peopleSkillsFor, projectSummaryFor, projectTagsFor, skillOrderFor, skillTagsFor, skillTitleFor } from '../focus.js';
+import { defaultFocus, focusModes, peopleSkillsFor, projectOrderFor, projectSummaryFor, projectTagsFor, skillOrderFor, skillTagsFor, skillTitleFor } from '../focus.js';
 import { resumePath } from '../resume-path.js';
 import { languagePath, sitePath } from '../site.js';
 
@@ -16,6 +16,15 @@ const { locale } = Astro.props;
 const t = copy[locale];
 const mode = focusModes[defaultFocus];
 const text = (key) => ({ locale, ru: copy.ru[key], en: copy.en[key] });
+const orderedProjects = projectOrderFor(mode).map(slug => projects.find(project => project.slug === slug));
+const projectIcons = {
+  'out-of-bounds': 'game',
+  'the-invaders': 'development',
+  'international-experience': 'plane',
+  'mts-digital': 'people',
+  'unreal-dissertation': 'unreal',
+  'academic-work': 'production',
+};
 ---
 <Layout locale={locale}>
   <section id="overview" aria-labelledby="name">
@@ -48,18 +57,21 @@ const text = (key) => ({ locale, ru: copy.ru[key], en: copy.en[key] });
       <h2 id="projects-title"><LocalizedText {...text('projects')} /></h2>
     </div>
     <div class="project-grid" data-focus-project-grid>
-      {projects.map((project) => {
+      {orderedProjects.map((project) => {
         const item = project[locale];
         return (
-          <article class:list={['project-card', project.theme]} data-focus-project={project.slug}>
-            <p class="eyebrow project-type"><LocalizedText {locale} ru={project.ru.type} en={project.en.type} /></p>
+          <article class:list={['project-card', project.theme, { 'project-card-archive': project.slug === 'academic-work' }]} data-focus-project={project.slug}>
             <div class="project-heading">
-              <h3><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h3>
-              {item.affiliation && <p class="project-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
+              <div>
+                <p class="eyebrow project-type"><LocalizedText {locale} ru={project.ru.type} en={project.en.type} /></p>
+                <h3><LocalizedText {locale} ru={project.ru.title} en={project.en.title} /></h3>
+                {item.affiliation && <p class="project-affiliation"><LocalizedText {locale} ru={project.ru.affiliation} en={project.en.affiliation} /></p>}
+              </div>
+              <span class="project-icon"><Icon name={projectIcons[project.slug]} /></span>
             </div>
             <p class="project-summary" data-focus-summary><LocalizedText {locale} {...projectSummaryFor(project, mode)} /></p>
             <div data-focus-tags><ProjectTags {locale} tagSet={projectTagsFor(project, mode)} /></div>
-            <a class="card-link" href={languagePath(locale, `projects/${project.slug}/`)} data-focus-link aria-label={`${t.openCase} — ${item.title}`}>
+            <a class="card-link" href={languagePath(locale, `projects/${project.slug}/`)} data-focus-link aria-label={`${t.openCase} - ${item.title}`}>
               <LocalizedText {...text('openCase')} /><span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -111,11 +123,18 @@ const text = (key) => ({ locale, ru: copy.ru[key], en: copy.en[key] });
       <ol class="education-list" role="list">
         {t.degrees.map(([date], index) => (
           <li>
-            <p class="eyebrow">{date}</p>
+            <p class="eyebrow">{date.split('–')[0]}</p>
             <h4><LocalizedText {locale} ru={copy.ru.degrees[index][1]} en={copy.en.degrees[index][1]} /></h4>
             <p><LocalizedText {locale} ru={copy.ru.degrees[index][2]} en={copy.en.degrees[index][2]} /></p>
           </li>
         ))}
+        <li class="education-complete">
+          <p class="eyebrow">{t.degrees.at(-1)[0].split('–').at(-1)}</p>
+          <LocalizedText {locale} ru="Выпуск" en="Graduation" />
+        </li>
+        <li class="education-present">
+          <span class="eyebrow"><LocalizedText {locale} ru={copy.ru.casePresent} en={copy.en.casePresent} /></span>
+        </li>
       </ol>
     </div>
   </section>

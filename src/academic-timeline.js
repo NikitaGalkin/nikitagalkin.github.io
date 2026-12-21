@@ -1,0 +1,51 @@
+export const academicTimeline = [
+  {
+    id: 'digital-goods',
+    date: { ru: '2019–2023', en: '2019–2023' },
+    title: { ru: 'Магазин цифровых товаров', en: 'Digital goods storefront' },
+    description: { ru: 'В бакалавриате разработал настольное приложение для продажи цифровых товаров на C# и WPF.', en: 'Built a C# and WPF desktop storefront for digital goods during my bachelor’s program.' },
+    section: 'web',
+  },
+  {
+    id: 'crm',
+    date: { ru: '2019–2023', en: '2019–2023' },
+    title: { ru: 'CRM для разработчиков', en: 'CRM for developers' },
+    description: { ru: 'Разработал отдельное настольное CRM-приложение на C# и WPF.', en: 'Built a separate CRM desktop application in C# and WPF.' },
+    section: 'web',
+  },
+  {
+    id: 'internship',
+    date: { ru: '2019–2023', en: '2019–2023' },
+    title: { ru: 'Административная панель AISyndicate', en: 'AISyndicate admin panel' },
+    description: { ru: 'Во время производственной практики разрабатывал интерфейс административной панели на React для InfoStrategic.', en: 'During my internship, I developed the React frontend for the AISyndicate admin panel for InfoStrategic.' },
+    section: 'web',
+  },
+  {
+    id: 'bachelors-thesis',
+    date: { ru: '2023', en: '2023' },
+    title: { ru: 'Бакалаврская ВКР · 3D-шутер', en: 'Bachelor’s thesis · 3D shooter' },
+    description: { ru: 'Разрабатывал основные игровые механики на Unreal Engine 5, C++ и Blueprints.', en: 'Developed core gameplay mechanics in Unreal Engine 5 using C++ and Blueprints.' },
+    section: 'gameplay',
+  },
+  {
+    id: 'research-contract',
+    date: { ru: 'Параллельно с учёбой', en: 'Alongside my studies' },
+    title: { ru: 'Проектная группа ПИКИ', en: 'PIKI research project' },
+    description: { ru: 'По договору ГПХ исследовал интеграцию интеллектуальных компонентов в работу левел-дизайнеров.', en: 'Researched the integration of AI-assisted components into level design workflows under a contract.' },
+    section: 'research',
+  },
+  {
+    id: 'embraceit',
+    date: { ru: 'Март 2025', en: 'March 2025' },
+    title: { ru: 'Кейс-чемпионат MTS Digital', en: 'MTS Digital Case Competition' },
+    description: { ru: 'Первое место за модель оценки готовности инженерных команд к изменениям.', en: 'First place for a model to assess engineering teams’ readiness for change.' },
+    project: 'mts-digital',
+  },
+  {
+    id: 'plugin',
+    date: { ru: '2025', en: '2025' },
+    title: { ru: 'Магистерская диссертация · плагин для UE5', en: 'Master’s thesis · UE5 plugin' },
+    description: { ru: 'Генерация 2D-карт уровней по текстовому описанию и исследование процессов левел-дизайна.', en: 'Generating 2D level maps from text descriptions and researching level design workflows.' },
+    project: 'unreal-dissertation',
+  },
+];

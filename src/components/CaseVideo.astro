@@ -1,0 +1,51 @@
+---
+import { sitePath } from '../site.js';
+---
+
+<div class="case-motion" aria-hidden="true">
+  <video
+    data-case-video={sitePath('media/joyride-city.mp4')}
+    poster={sitePath('media/joyride-city.webp')}
+    preload="none"
+    muted
+    loop
+    playsinline
+  ></video>
+</div>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-case-video]');
+  const source = video?.dataset.caseVideo;
+
+  if (video && source) {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePlayback = () => {
+      if (preference.matches) {
+        if (video.hasAttribute('src')) {
+          video.removeAttribute('src');
+          video.load();
+        }
+        return;
+      }
+      video.src = source;
+      void video.play().catch(() => {
+        // The poster stays visible if the browser blocks autoplay.
+      });
+    };
+
+    preference.addEventListener('change', updatePlayback);
+    updatePlayback();
+  }
+</script>
+
+<style>
+  .case-motion { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: #101923; }
+  .case-motion video { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+  .case-motion::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(9 17 26 / 92%) 5%, rgb(9 17 26 / 76%) 48%, rgb(9 17 26 / 20%) 100%),
+      linear-gradient(0deg, #101923, transparent 48%);
+  }
+</style>

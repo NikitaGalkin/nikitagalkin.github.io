@@ -7,28 +7,52 @@ interface Props {
   gallery: CaseGallery;
 }
 
-const { locale, gallery: { title, photos, preserveFraming } } = Astro.props;
+const { locale, gallery: { title, photos, preserveFraming, showCaptions, layout } } = Astro.props;
+const isPair = photos.length === 2;
+const featuresLast = layout === 'feature-last';
+const hasWideLastRow = photos.length === 5 && !featuresLast;
+const hasSingleMobileTile = photos.length % 2 !== 0;
+const aspectRatio = ({ image }: (typeof photos)[number]) => image.width / image.height;
 const labels = {
   ru: { previous: 'Предыдущее фото', next: 'Следующее фото', close: 'Закрыть' },
   en: { previous: 'Previous photo', next: 'Next photo', close: 'Close' },
 }[locale];
 ---
 
-<div class:list={['gallery', { 'preserve-framing': preserveFraming }]} role="group" aria-label={title[locale]} data-case-gallery>
-  {photos.map(({ image, ru, en }, index) => (
-    <a class="photo" href={image.src}>
+<div class:list={['gallery', {
+  'preserve-framing': preserveFraming,
+  'native-framing': preserveFraming === 'native',
+  'gallery-pair': isPair,
+  'gallery-wide-last-row': hasWideLastRow,
+  'gallery-odd': hasSingleMobileTile,
+  'gallery-feature-last': featuresLast,
+}]} role="group" aria-label={title[locale]} data-case-gallery>
+  {photos.map((photo, index) => {
+    const { image, ru, en } = photo;
+    const last = index === photos.length - 1;
+    const neighbor = photos[index % 2 === 0 ? index + 1 : index - 1];
+    const neighborRatio = featuresLast && !last && neighbor ? aspectRatio(neighbor) : 0;
+    const ratio = aspectRatio(photo);
+    const share = ratio / (ratio + neighborRatio);
+    const sizes = featuresLast
+      ? `(max-width: 640px) 100vw, ${Math.round(1080 * share)}px`
+      : `(max-width: 640px) ${isPair || (hasSingleMobileTile && last) ? 100 : 50}vw, ${isPair || (hasWideLastRow && index >= 3) ? 520 : 350}px`;
+    return (
+    <a class="photo" href={image.src} style={featuresLast ? `--photo-share: ${share}` : undefined}>
       <Image
         src={image}
         alt={locale === 'ru' ? ru : en}
-        width={960}
-        widths={[640, 960, Math.min(1440, image.width)]}
-        sizes={`(max-width: 640px) ${index === photos.length - 1 ? 100 : 50}vw, ${index >= 3 ? 520 : 350}px`}
+        width={Math.min(960, image.width)}
+        widths={[640, 960].filter(width => width < image.width).concat(Math.min(1440, image.width))}
+        sizes={sizes}
         format="webp"
         quality={92}
         loading="lazy"
       />
+      {showCaptions && <span class="photo-caption" aria-hidden="true">{locale === 'ru' ? ru : en}</span>}
     </a>
-  ))}
+    );
+  })}
   <dialog aria-label={title[locale]}>
     <div class="viewer" tabindex="-1" autofocus>
       <form method="dialog">
@@ -92,9 +116,10 @@ const labels = {
 
 <style>
   .gallery {
+    --gallery-gap: clamp(8px, 1.5vw, 14px);
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(8px, 1.5vw, 14px);
+    gap: var(--gallery-gap);
     margin-top: 20px;
   }
   .photo {
@@ -102,10 +127,24 @@ const labels = {
     border: 1px solid var(--line);
     background: var(--panel);
   }
-  .photo:nth-of-type(n + 4) { grid-column: span 3; }
+  .gallery-wide-last-row .photo:nth-of-type(n + 4), .gallery-pair .photo { grid-column: span 3; }
   .photo:hover { border-color: var(--accent); }
   .photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .preserve-framing .photo img { aspect-ratio: 16 / 9; object-fit: contain; }
+  .native-framing .photo img { aspect-ratio: auto; }
+  .gallery-feature-last { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .gallery-feature-last .photo {
+    min-width: 0;
+    flex: 0 0 calc((100% - var(--gallery-gap)) * var(--photo-share));
+  }
+  .gallery-feature-last .photo:last-of-type { flex-basis: 100%; }
+  .photo-caption {
+    display: block;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    font-size: .85rem;
+  }
 
   dialog {
     width: min(94vw, 1120px);
@@ -123,6 +162,7 @@ const labels = {
     object-fit: contain;
     background: #101317;
   }
+  .gallery-pair .enlarged { object-fit: scale-down; }
   .controls {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -155,6 +195,7 @@ const labels = {
   @media (max-width: 640px) {
     .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery .photo { grid-column: auto; }
-    .gallery .photo:last-of-type { grid-column: span 2; }
+    .gallery-odd .photo:last-of-type, .gallery.gallery-pair .photo { grid-column: span 2; }
+    .gallery-feature-last .photo { flex-basis: 100%; }
   }
 </style>
